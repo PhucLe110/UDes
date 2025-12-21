@@ -26,7 +26,7 @@ router.put("/profile", protect, updateUserProfile);
 router.post("/forgot-password", forgotPassword);
 router.post("/reset-password", resetPassword);
 router.post("/appeal", protect, submitAppeal);
-router.post("/contact", contactSupport); // Route mới cho liên hệ
+router.post("/contact", contactSupport);
 
 // Admin Routes
 router.get("/users", protect, admin, getAllUsers);

@@ -186,7 +186,7 @@ const deleteUser = async (req, res) => {
   }
 };
 
-// --- HÀM MỚI: CONTACT SUPPORT ---
+// --- CONTACT SUPPORT ---
 const contactSupport = async (req, res) => {
   const { name, email, message } = req.body;
 

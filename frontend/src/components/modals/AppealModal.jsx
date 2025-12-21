@@ -16,17 +16,17 @@ const AppealModal = ({
   const { t } = useLanguage();
   const { showToast } = useToast();
 
-  // Nếu đã có nội dung kháng nghị trước đó thì điền vào, ngược lại để trống
+  // Fill with previous appeal if exists; otherwise leave empty
   const [content, setContent] = useState("");
   const [selectedFile, setSelectedFile] = useState(null);
   const [preview, setPreview] = useState(null);
   const [isSending, setIsSending] = useState(false);
 
-  // Cấu hình Cloudinary
+  // Cloudinary configuration
   const CLOUD_NAME = "dfug6xula";
   const UPLOAD_PRESET = "Udes_upload";
 
-  // Reset hoặc Load dữ liệu khi mở modal
+  // Reset or load data on modal open
   useEffect(() => {
     if (isOpen) {
       if (existingAppeal && existingAppeal.content) {
@@ -41,7 +41,7 @@ const AppealModal = ({
   }, [isOpen, existingAppeal]);
 
   const handleFileChange = (e) => {
-    if (existingAppeal?.content) return; // Không cho sửa nếu đã gửi
+    if (existingAppeal?.content) return; // Disable editing if already submitted
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
       setSelectedFile(file);
@@ -85,7 +85,7 @@ const AppealModal = ({
     }
   };
 
-  const isReadOnly = !!(existingAppeal && existingAppeal.content); // Chế độ chỉ xem
+  const isReadOnly = !!(existingAppeal && existingAppeal.content); // Read-only mode
 
   return (
     <Modal
@@ -94,7 +94,7 @@ const AppealModal = ({
       title={isReadOnly ? "Đã gửi kháng nghị" : t("appeal")}
     >
       <div className="space-y-4 max-h-[80vh] overflow-y-auto pr-1">
-        {/* HIỂN THỊ ẢNH CỦA ĐỐI TƯỢNG BỊ PHẠT (Design hoặc Avatar User) */}
+        {/* Display image of the penalized entity (Design or User Avatar) */}
         {targetImage && (
           <div className="flex justify-center mb-4 bg-gray-100 rounded p-2">
             <img
@@ -131,7 +131,7 @@ const AppealModal = ({
           ></textarea>
         </div>
 
-        {/* Khu vực ảnh minh chứng */}
+        {/* Evidence image section */}
         <div>
           <p className="text-sm text-custom-secondary mb-2">Ảnh minh chứng:</p>
           {!isReadOnly && (

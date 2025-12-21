@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import DiscoverTab from "../components/Tabs/DiscoverTab";
-import UploadTab from "../components/Tabs/UploadTab";
-import LibraryTab from "../components/Tabs/LibraryTab";
+import DiscoverTab from "../components/tabs/DiscoverTab";
+import UploadTab from "../components/tabs/UploadTab";
+import LibraryTab from "../components/tabs/LibraryTab";
 import { useAuth } from "../context/AuthContext";
 
 const PostLogin = ({
@@ -13,7 +13,7 @@ const PostLogin = ({
 }) => {
   const { savedDesigns, updateLocalUserStorage } = useAuth();
 
-  // State để điều khiển filter mặc định của Library
+  // State to control the library's default filter
   const [libraryFilter, setLibraryFilter] = useState("all");
 
   const handleSave = (designId) => {
@@ -22,16 +22,13 @@ const PostLogin = ({
   };
 
   const handleUploadSuccess = () => {
-    // 1. Chuyển filter về "myDesigns" để user thấy ngay cái vừa up
+    // 1. Set filter to "myDesigns" to show the newly uploaded item
     setLibraryFilter("myDesigns");
-    // 2. Chuyển Tab
+    // 2. Switch tab
     setActiveTab("library");
   };
 
-  // Reset filter về 'all' khi user chủ động bấm vào tab Library từ Header
-  // (Lưu ý: Logic này cần Header gọi setActiveTab, ở đây ta chỉ render)
-  // Để đơn giản, mỗi khi activeTab không phải library, ta có thể reset filter nếu muốn,
-  // nhưng để trải nghiệm tốt nhất, ta chỉ set 'myDesigns' khi upload success.
+  // Reset filter to 'all' when the user actively clicks the Library tab from the Header
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow pt-20">

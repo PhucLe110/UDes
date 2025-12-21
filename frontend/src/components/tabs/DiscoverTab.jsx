@@ -41,10 +41,10 @@ const DiscoverTab = ({ onSave, onComment, onClick, onZoom }) => {
 
   const searchTimeoutRef = useRef(null);
   const wrapperRef = useRef(null);
-  // Ref để theo dõi từ khóa cũ, giúp phân biệt giữa "Gõ phím" và "Chuyển trang"
+  // Ref to track previous keyword and distinguish between typing and page navigation
   const prevSearchTermRef = useRef("");
 
-  // Đóng lịch sử tìm kiếm khi click ra ngoài
+  // Close search history on outside click
   useEffect(() => {
     function handleClickOutside(event) {
       if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
@@ -55,7 +55,7 @@ const DiscoverTab = ({ onSave, onComment, onClick, onZoom }) => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Hàm gọi API
+  // API call function
   const fetchDesigns = useCallback(
     async (search = "", pageNum = 1) => {
       setLoading(true);
@@ -77,32 +77,31 @@ const DiscoverTab = ({ onSave, onComment, onClick, onZoom }) => {
     [showToast]
   );
 
-  // LOGIC LOAD TRANG THÔNG MINH
+  // Page load logic
   useEffect(() => {
-    // Kiểm tra xem người dùng có đang gõ từ khóa mới không
+    // Check if the user is typing a new keyword
     const isSearchChanged = searchTerm !== prevSearchTermRef.current;
 
-    // Cập nhật ref cho lần chạy sau
+    // Update ref for the next run
     prevSearchTermRef.current = searchTerm;
 
-    // Xóa timeout cũ nếu có
+    // Clear existing timeout if any
     if (searchTimeoutRef.current) clearTimeout(searchTimeoutRef.current);
 
     if (isSearchChanged) {
-      // TRƯỜNG HỢP 1: Đang gõ chữ -> Chờ xíu (300ms) để không gọi API liên tục từng ký tự
+      // CASE 1: User is typing -> wait 300ms to avoid calling API on every keystroke
       searchTimeoutRef.current = setTimeout(() => {
-        fetchDesigns(searchTerm, 1); // Reset về trang 1 khi tìm kiếm mới
+        fetchDesigns(searchTerm, 1); // Reset to page 1 on new search
       }, 300);
     } else {
-      // TRƯỜNG HỢP 2: Đổi trang (Pagination) hoặc Mới vào -> GỌI NGAY LẬP TỨC
-      // Không chờ đợi gì cả
+      // CASE 2: Page change (pagination) or initial load -> call immediately
+      // Do not wait at all
       fetchDesigns(searchTerm, page);
     }
 
     return () => clearTimeout(searchTimeoutRef.current);
   }, [searchTerm, page, fetchDesigns]);
 
-  // --- Các hàm xử lý Like, Save, Search giữ nguyên ---
   const handleLike = async (designId) => {
     const isLiked = likedDesigns.some((d) => d._id === designId);
     setDesigns((prevDesigns) =>
@@ -129,8 +128,8 @@ const DiscoverTab = ({ onSave, onComment, onClick, onZoom }) => {
     if (e.key === "Enter") {
       updateSearchHistory(searchTerm);
       setShowHistory(false);
-      // Khi nhấn Enter, searchTerm không đổi nhưng ta muốn ép load lại hoặc đóng history
-      // Logic useEffect ở trên đã lo việc fetch rồi.
+      // Pressing Enter with unchanged searchTerm -> force reload or close history
+      // The useEffect logic above already handles fetching
     }
   };
 

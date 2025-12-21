@@ -4,14 +4,14 @@ const Notification = require("../models/Notification");
 const sendEmail = require("../utils/sendEmail");
 const cron = require("node-cron");
 
-// @desc    Gửi cảnh báo User
+// @desc    Send alert to user
 const warnUser = async (req, res) => {
   const { reason } = req.body;
   const user = await User.findById(req.params.id);
 
   if (!user) return res.status(404).json({ message: "User not found" });
 
-  // 1. Lưu DB User
+  // 1. Save user to DB
   const deleteDate = new Date();
   deleteDate.setDate(deleteDate.getDate() + 3);
 
@@ -19,13 +19,14 @@ const warnUser = async (req, res) => {
   user.warningReason = reason;
   user.warningDate = Date.now();
   user.scheduledDeleteDate = deleteDate;
-  // Reset trạng thái kháng nghị
+
+  // Reset appeal status
   user.appealContent = "";
   user.appealDate = undefined;
 
   await user.save();
 
-  // 2. Tạo thông báo trên Web
+  // 2. Create web notification
   await Notification.create({
     recipient: user._id,
     sender: "System Admin",
@@ -33,7 +34,7 @@ const warnUser = async (req, res) => {
     message: `CẢNH BÁO TÀI KHOẢN: Vi phạm "${reason}". Bấm vào đây để kháng nghị.`,
   });
 
-  // 3. Gửi Email
+  // 3. Send email
   const message = `
     <h1>CẢNH BÁO VI PHẠM</h1>
     <p>Chào ${user.name},</p>
@@ -65,14 +66,14 @@ const warnUser = async (req, res) => {
   }
 };
 
-// @desc    Gửi cảnh báo Design
+// @desc    Send alert for design
 const warnDesign = async (req, res) => {
   const { reason } = req.body;
   const design = await Design.findById(req.params.id).populate("authorId");
 
   if (!design) return res.status(404).json({ message: "Design not found" });
 
-  // 1. Lưu DB Design
+  // 1. Save design to DB
   const deleteDate = new Date();
   deleteDate.setDate(deleteDate.getDate() + 3);
 
@@ -80,13 +81,14 @@ const warnDesign = async (req, res) => {
   design.warningReason = reason;
   design.warningDate = Date.now();
   design.scheduledDeleteDate = deleteDate;
-  // Reset kháng nghị cũ
+
+  // Reset old appeal
   design.appealContent = "";
   design.appealDate = undefined;
 
   await design.save();
 
-  // 2. Tạo thông báo Web
+  // 2. Create web notification
   if (design.authorId) {
     await Notification.create({
       recipient: design.authorId._id,
@@ -97,7 +99,7 @@ const warnDesign = async (req, res) => {
     });
   }
 
-  // 3. Gửi Email
+  // 3. Send email
   if (design.authorId && design.authorId.email) {
     const message = `
       <h1>CẢNH BÁO VI PHẠM THIẾT KẾ</h1>
@@ -133,7 +135,7 @@ const warnDesign = async (req, res) => {
   }
 };
 
-// @desc    Hủy cảnh báo
+// @desc    Cancel alert
 const cancelWarning = async (req, res) => {
   const { type, id } = req.params;
 
@@ -145,9 +147,9 @@ const cancelWarning = async (req, res) => {
       user.warningDate = undefined;
       user.scheduledDeleteDate = undefined;
 
-      // Reset kháng nghị
+      // Reset appeal
       user.appealContent = "";
-      user.appealImage = ""; // Xóa ảnh
+      user.appealImage = "";
       user.appealDate = undefined;
 
       await user.save();
@@ -167,9 +169,9 @@ const cancelWarning = async (req, res) => {
       design.warningDate = undefined;
       design.scheduledDeleteDate = undefined;
 
-      // Reset kháng nghị
+      // Reset appeal
       design.appealContent = "";
-      design.appealImage = ""; // Xóa ảnh
+      design.appealImage = "";
       design.appealDate = undefined;
 
       await design.save();

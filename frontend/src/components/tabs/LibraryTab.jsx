@@ -35,16 +35,16 @@ const LibraryTab = ({ initialFilter = "all", onComment, onClick, onZoom }) => {
     try {
       let resultDesigns = [];
 
-      // 1. Nếu chọn "Của tôi"
+      // 1. If "My Items" is selected
       if (filter === "myDesigns") {
-        // Gọi API lấy nhiều để lọc client
+        // Fetch multiple items via API for client-side filtering
         const res = await api.get(`/designs?limit=1000`);
         const all = res.data.designs || [];
 
-        // QUAN TRỌNG: Lọc thủ công tại Client để khắc phục việc Backend public route trả về all
+        // IMPORTANT: Client-side manual filtering to fix backend public route returning all
         resultDesigns = all.filter((d) => d.authorId === user._id);
       }
-      // 2. Nếu chọn "Đã thích"
+      // 2. If "Liked" is selected
       else if (filter === "likedDesigns") {
         const res = await api.get("/designs?limit=1000");
         const all = res.data.designs || [];
@@ -52,7 +52,7 @@ const LibraryTab = ({ initialFilter = "all", onComment, onClick, onZoom }) => {
           likedDesigns.some((ld) => ld._id === d._id)
         );
       }
-      // 3. Nếu chọn "Đã lưu"
+      // 3. If "Saved" is selected
       else if (filter === "savedDesigns") {
         const res = await api.get("/designs?limit=1000");
         const all = res.data.designs || [];
@@ -60,12 +60,12 @@ const LibraryTab = ({ initialFilter = "all", onComment, onClick, onZoom }) => {
           savedDesigns.some((sd) => sd._id === d._id)
         );
       }
-      // 4. Nếu chọn "Tất cả" (Gộp 3 cái trên)
+      // 4. If "All" is selected (combines the above three)
       else if (filter === "all") {
         const res = await api.get("/designs?limit=1000");
         const all = res.data.designs || [];
 
-        // Lọc kỹ càng: Hoặc là của tôi, hoặc là tôi đã like, hoặc là tôi đã save
+        // Strict filtering: either it's mine, or I've liked it, or I've saved it
         resultDesigns = all.filter(
           (d) =>
             d.authorId === user._id ||
@@ -74,7 +74,7 @@ const LibraryTab = ({ initialFilter = "all", onComment, onClick, onZoom }) => {
         );
       }
 
-      // Sắp xếp client side (Mới nhất lên đầu)
+      // Client-side sorting (Newest first)
       resultDesigns.sort(
         (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
       );

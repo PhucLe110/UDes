@@ -4,7 +4,7 @@ import { useAuth } from "../../context/AuthContext";
 
 const DesignCard = ({
   design,
-  context, // 'library', 'discover', 'featured'
+  context,
   onLike,
   onSave,
   onComment,

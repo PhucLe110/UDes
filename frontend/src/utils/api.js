@@ -9,7 +9,7 @@ const api = axios.create({
   },
 });
 
-// Interceptor để tự động thêm token vào request nếu có
+// Interceptor to automatically add token to requests if available
 api.interceptors.request.use(
   (config) => {
     const user = JSON.parse(localStorage.getItem("currentUser"));

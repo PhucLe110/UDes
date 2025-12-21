@@ -280,9 +280,9 @@ const deleteComment = async (req, res) => {
   res.json({ message: "Removed" });
 };
 
-// Hàm mới: Gửi kháng nghị Design
+// Send design appeal
 const submitDesignAppeal = async (req, res) => {
-  const { content, image } = req.body; // Nhận thêm image
+  const { content, image } = req.body;
   const design = await Design.findById(req.params.id);
 
   if (!design) return res.status(404).json({ message: "Design not found" });
@@ -290,7 +290,7 @@ const submitDesignAppeal = async (req, res) => {
     return res.status(401).json({ message: "Not authorized" });
 
   design.appealContent = content;
-  design.appealImage = image || ""; // Lưu ảnh
+  design.appealImage = image || "";
   design.appealDate = Date.now();
   await design.save();
   res.json({ message: "Đã gửi kháng nghị thiết kế" });

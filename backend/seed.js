@@ -1,4 +1,4 @@
-// Dữ liệu đa ngôn ngữ
+// Multilingual data
 const translations = {
   vi: {
     home: "Trang chủ",
@@ -514,15 +514,15 @@ const connectDB = async () => {
   }
 };
 
-// Sample users (2 user mẫu)
+// Sample users
 const sampleUsers = [
   {
     name: "Admin User",
     email: "admin@udes.com",
     password: "123456",
     avatar:
-      "https://i.pinimg.com/1200x/2e/ce/c1/2ecec142d759392e2760f38010839a97.jpg",
-    role: "admin", // QUAN TRỌNG
+      "https://i.pinimg.com/1200x/a0/5c/bb/a05cbbae51343d0449fa60b8b4f392bc.jpg",
+    role: "admin",
   },
   {
     name: "Sample Designer 1",
@@ -542,7 +542,7 @@ const sampleUsers = [
   },
 ];
 
-// Sample designs (9 mẫu, với hình ảnh mới để tránh trùng lặp visual)
+// Sample designs
 const sampleDesigns = [
   {
     title: "Logo Modern Brand",
@@ -557,12 +557,12 @@ const sampleDesigns = [
       {
         author: "Nguyễn Văn A",
         text: "Thiết kế rất đẹp và sáng tạo!",
-        timestamp: new Date(Date.now() - 1000 * 60 * 2).toISOString(), // 2 minutes ago
+        timestamp: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
       },
       {
         author: "Trần Thị B",
         text: "Màu sắc rất hài hòa, tôi thích cách phối màu này.",
-        timestamp: new Date(Date.now() - 1000 * 60 * 10).toISOString(), // 10 minutes ago
+        timestamp: new Date(Date.now() - 1000 * 60 * 10).toISOString(),
       },
     ],
     image:

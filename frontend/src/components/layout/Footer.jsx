@@ -8,7 +8,6 @@ const Footer = ({ setActiveTab, onOpenContact, onOpenLogin }) => {
 
   const handleNavClick = (tab) => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-    // Với các trang static (about, guide, policy) thì ai cũng xem được, không cần check user
     if (["about", "guide", "policy"].includes(tab)) {
       setActiveTab(tab);
     } else {

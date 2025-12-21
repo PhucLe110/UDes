@@ -21,7 +21,6 @@ const AdminDashboard = () => {
     type: null,
   });
   const [warnReason, setWarnReason] = useState("");
-  // Cập nhật state để chứa cả image
   const [appealViewModal, setAppealViewModal] = useState({
     show: false,
     content: "",

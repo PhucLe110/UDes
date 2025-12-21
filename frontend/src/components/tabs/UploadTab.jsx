@@ -18,7 +18,7 @@ const UploadTab = ({ onUploadSuccess }) => {
   const [aiData, setAiData] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
 
-  // CẤU HÌNH CLOUDINARY
+  // Cloudinary configuration
   const CLOUD_NAME = "dfug6xula";
   const UPLOAD_PRESET = "Udes_upload";
 
@@ -126,7 +126,7 @@ const UploadTab = ({ onUploadSuccess }) => {
 
     setIsProcessing(true);
     try {
-      // Upload ảnh gốc lên Cloudinary
+      // Upload original image to Cloudinary
       const cloudImageUrl = await uploadToCloudinary(aiData.rawFile);
 
       await api.post("/designs", {

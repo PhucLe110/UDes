@@ -76,7 +76,7 @@ export const AuthProvider = ({ children }) => {
     setLikedDesigns([]);
     setSavedDesigns([]);
     setSearchHistory([]);
-    showToast("info", t("logout") + " " + t("success")); // "Đăng xuất thành công" roughly
+    showToast("info", t("logout") + " " + t("success"));
   };
 
   const updateProfile = async (name, avatar) => {
@@ -93,7 +93,7 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // Helper to manage local likes/saves (sync with LocalStorage like vanilla JS did)
+  // Helper to manage local likes/saves
   const updateLocalUserStorage = (type, designId, action) => {
     if (!user) return;
 

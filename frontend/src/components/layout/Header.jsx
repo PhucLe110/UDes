@@ -134,7 +134,7 @@ const Header = ({
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // --- PRE-LOGIN HEADER (Header Tím) ---
+  // --- PRE-LOGIN HEADER  ---
   if (!user) {
     return (
       <nav className="header-pre-login fixed w-full top-0 z-40">
@@ -214,7 +214,7 @@ const Header = ({
     );
   }
 
-  // --- POST-LOGIN HEADER (Header Trắng/Đen) ---
+  // --- POST-LOGIN HEADER---
   return (
     <nav className="header-post-login fixed w-full top-0 z-40 border-b border-custom">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

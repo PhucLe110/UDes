@@ -22,7 +22,7 @@ export const LanguageProvider = ({ children }) => {
     }
   };
 
-  // Hàm helper để lấy text: t('home')
+  // Helper function to get text: t('home')
   const t = (key) => {
     return translations[language][key] || translations["vi"][key] || key;
   };

@@ -11,7 +11,7 @@ const UserGuide = ({ onBack }) => {
       desc: t("gStep1Desc"),
       icon: "fa-user-plus",
       color: "text-blue-500",
-      bg: "bg-blue-100 dark:bg-blue-900/30", // Nền icon tối
+      bg: "bg-blue-100 dark:bg-blue-900/30",
       img: "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
     },
     {
@@ -60,21 +60,20 @@ const UserGuide = ({ onBack }) => {
         </div>
 
         {/* Steps Container */}
-        {/* Line giữa timeline: slate-300 (light) -> gray-700 (dark) */}
+
         <div className="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 dark:before:via-gray-700 before:to-transparent">
           {steps.map((step, index) => (
             <div
               key={step.id}
               className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active"
             >
-              {/* Icon ở giữa: Viền trắng (light) -> Viền xám đen (dark) */}
               <div
                 className={`flex items-center justify-center w-12 h-12 rounded-full border-4 border-white dark:border-gray-900 ${step.bg} ${step.color} shadow-lg shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10`}
               >
                 <i className={`fas ${step.icon} text-lg`}></i>
               </div>
 
-              {/* Card Nội dung */}
+              {/* Content Card */}
               <div className="w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 hover:shadow-xl dark:hover:shadow-2xl dark:hover:shadow-purple-900/10 transition-all duration-300">
                 <div className="flex flex-col sm:flex-row gap-5 items-start">
                   <div className="flex-1">
@@ -90,7 +89,7 @@ const UserGuide = ({ onBack }) => {
                       {step.desc}
                     </p>
                   </div>
-                  {/* Ảnh minh họa nhỏ */}
+                  {/* Thumbnail image */}
                   <img
                     src={step.img}
                     alt="Icon"

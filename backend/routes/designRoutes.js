@@ -26,6 +26,6 @@ router
   .route("/:designId/comments/:commentId")
   .put(protect, updateComment)
   .delete(protect, deleteComment);
-router.post("/:id/appeal", protect, submitDesignAppeal); // Kháng nghị Design
+router.post("/:id/appeal", protect, submitDesignAppeal);
 
 module.exports = router;

@@ -207,7 +207,7 @@ export const translations = {
     // --- STATIC PAGES CONTENT ---
     backHome: "Quay về Trang chủ",
 
-    // Về chúng tôi
+    // ABOUT US
     aboutHeroTitle: "Nơi Ý Tưởng Thăng Hoa & Kết Nối Đam Mê",
     aboutHeroSub:
       "UDes không chỉ là một nền tảng lưu trữ. Chúng tôi là ngôi nhà chung của hàng triệu nhà thiết kế, nơi sự sáng tạo được bảo vệ và tôn vinh.",
@@ -234,7 +234,7 @@ export const translations = {
     visionContent:
       "Trở thành kho tàng ý tưởng thiết kế lớn nhất và đáng tin cậy nhất khu vực.",
 
-    // Hướng dẫn sử dụng
+    // Usage guide
     guideTitle: "Hướng dẫn sử dụng",
     guideHeroTitle: "Làm Chủ UDes Trong 5 Phút",
     guideHeroSub:
@@ -261,7 +261,7 @@ export const translations = {
     step3Content:
       "Thả tim, lưu vào bộ sưu tập và bình luận để ủng hộ các tác giả khác.",
 
-    // Chính sách bảo mật
+    // Privacy policy
     policyTitle: "Chính sách bảo mật",
     policyHeroTitle: "Cam Kết Bảo Mật & Quyền Riêng Tư",
     policyHeroSub:

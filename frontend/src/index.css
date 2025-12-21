@@ -257,11 +257,7 @@ body {
 }
 
 .header-pre-login {
-  background: linear-gradient(
-    135deg,
-    #667eea 0%,
-    /* Màu xanh tím */ #764ba2 100% /* Màu tím đậm */
-  );
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }

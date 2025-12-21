@@ -19,8 +19,6 @@ const UserSchema = new mongoose.Schema({
   warningReason: { type: String, default: "" },
   warningDate: { type: Date },
   scheduledDeleteDate: { type: Date },
-
-  // --- CẬP NHẬT: Thêm ảnh kháng nghị ---
   appealContent: { type: String, default: "" },
   appealImage: { type: String, default: "" },
   appealDate: { type: Date },
