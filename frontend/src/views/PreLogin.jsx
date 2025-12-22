@@ -32,8 +32,7 @@ const PreLogin = ({ onOpenRegister, onOpenLogin, onZoom }) => {
       <div className="hero-section flex-grow flex items-center justify-center">
         <div className="text-center px-4 sm:px-6 lg:px-8">
           <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 slide-in">
-            Nền tảng chia sẻ{" "}
-            <span className="gradient-text">thiết kế sáng tạo</span>
+            <span className="gradient-text">{t("heroTitle")}</span>
           </h1>
           <p className="text-xl text-purple-100 mb-8 max-w-3xl mx-auto slide-in">
             {t("heroSubtitle")}
