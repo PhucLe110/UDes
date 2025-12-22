@@ -4,7 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* --- Từ style.css cũ --- */
 * {
   margin: 0;
   padding: 0;
@@ -197,11 +196,11 @@ body {
   border-radius: 8px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
   z-index: 1000;
-  display: none; /* Mặc định ẩn */
+  display: none;
   overflow: hidden;
   /* Display handled by React state */
 }
-/* Đảm bảo trạng thái active hiện lên */
+/* Ensure the active state is visible */
 .notification-panel.active {
   display: block;
   animation: slideDown 0.2s ease;
@@ -431,7 +430,6 @@ body {
 .mobile-menu {
   display: none;
 }
-/* --- Từ responsive.css cũ --- */
 @media (max-width: 768px) {
   .header-pre-login .md\:block,
   .header-pre-login .flex.items-center.gap-2 {

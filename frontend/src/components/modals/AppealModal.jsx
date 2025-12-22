@@ -55,13 +55,14 @@ const AppealModal = ({
     formData.append("upload_preset", UPLOAD_PRESET);
     try {
       const res = await fetch(
-        `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
+        `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`,
         { method: "POST", body: formData }
       );
       const data = await res.json();
       return data.secure_url;
     } catch (error) {
-      throw new Error("Lỗi upload ảnh");
+      console.error("Cloudinary error:", error);
+      throw new Error("Lỗi upload minh chứng");
     }
   };
 
@@ -131,24 +132,36 @@ const AppealModal = ({
           ></textarea>
         </div>
 
-        {/* Evidence image section */}
+        {/* Evidence image/video section */}
         <div>
-          <p className="text-sm text-custom-secondary mb-2">Ảnh minh chứng:</p>
+          <p className="text-sm text-custom-secondary mb-2">
+            Đính kèm ảnh hoặc video minh chứng:
+          </p>
           {!isReadOnly && (
             <input
               type="file"
-              accept="image/*"
+              accept="image/*, video/*"
               onChange={handleFileChange}
-              className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100"
+              className="block w-full text-sm text-gray-500..."
             />
           )}
           {preview && (
             <div className="mt-2 relative inline-block">
-              <img
-                src={preview}
-                alt="Proof"
-                className="h-24 rounded border border-gray-300"
-              />
+              {/* Check file extension or file type to render the appropriate tag */}
+              {selectedFile && selectedFile.type.startsWith("video/") ? (
+                <video
+                  src={preview}
+                  controls
+                  className="h-32 rounded border border-gray-300"
+                />
+              ) : (
+                <img
+                  src={preview}
+                  alt="Proof"
+                  className="h-24 rounded border border-gray-300"
+                />
+              )}
+
               {!isReadOnly && (
                 <button
                   onClick={() => {

@@ -81,7 +81,6 @@ const AboutUs = ({ onBack }) => {
                 </div>
               </div>
 
-              {/* --- CẬP NHẬT: THÊM DÒNG MỤC TIÊU --- */}
               <div className="text-center mt-4 pt-4 border-t border-purple-200 dark:border-purple-700">
                 <span className="inline-block px-4 py-1 bg-white dark:bg-gray-800 text-purple-600 dark:text-purple-300 rounded-full text-xs font-bold tracking-widest shadow-sm border border-purple-100 dark:border-gray-600">
                   ⭐ {t("targetLabel")}

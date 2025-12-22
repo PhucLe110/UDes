@@ -163,7 +163,6 @@ const Header = ({
               </div>
             </div>
             <div className="flex items-center gap-2 hidden md:flex">
-              {/* SỬA LỖI Ở ĐÂY: Thêm class text-black bg-white cho option */}
               <select
                 value={language}
                 onChange={(e) => changeLanguage(e.target.value)}
@@ -256,7 +255,6 @@ const Header = ({
               </button>
             )}
 
-            {/* SỬA LỖI Ở ĐÂY: Đảm bảo option hiển thị rõ trong cả light/dark mode */}
             <select
               value={language}
               onChange={(e) => changeLanguage(e.target.value)}

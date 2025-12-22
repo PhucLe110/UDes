@@ -145,7 +145,7 @@ const AdminDashboard = () => {
         {t("adminDashboard")}
       </h1>
 
-      {/* TABS GIAO DIỆN MỚI (Pills) */}
+      {/* New UI Tabs (Pills) */}
       <div className="flex space-x-4 mb-6">
         <button
           onClick={() => setActiveTab("users")}
@@ -304,19 +304,32 @@ const AdminDashboard = () => {
             "{appealViewModal.content}"
           </div>
 
-          {/* Hiển thị ảnh minh chứng nếu có */}
+          {/* Display evidence image or video */}
           {appealViewModal.image && (
             <div className="mt-2">
               <p className="text-xs text-custom-secondary mb-1">
-                Ảnh minh chứng:
+                Minh chứng đính kèm:
               </p>
-              <a href={appealViewModal.image} target="_blank" rel="noreferrer">
-                <img
+              {appealViewModal.image.match(/\.(mp4|webm|ogg|mov)$/i) ||
+              appealViewModal.image.includes("/video/") ? (
+                <video
+                  controls
                   src={appealViewModal.image}
-                  alt="Proof"
-                  className="max-h-48 rounded border border-custom cursor-pointer hover:opacity-90"
+                  className="w-full max-h-60 rounded border border-custom"
                 />
-              </a>
+              ) : (
+                <a
+                  href={appealViewModal.image}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <img
+                    src={appealViewModal.image}
+                    alt="Proof"
+                    className="max-h-48 rounded border border-custom cursor-pointer hover:opacity-90"
+                  />
+                </a>
+              )}
             </div>
           )}
 
