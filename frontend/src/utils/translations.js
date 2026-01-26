@@ -1,15 +1,29 @@
 export const translations = {
+  // =================================================================
+  // TIẾNG VIỆT (VI)
+  // =================================================================
   vi: {
+    // --- CHUNG & HEADER ---
     home: "Trang chủ",
     features: "Tính năng",
     community: "Cộng đồng",
     register: "Đăng ký",
     login: "Đăng nhập",
+    logout: "Đăng xuất",
+    welcome: "Xin chào",
+    backHome: "Quay về Trang chủ",
+    darkMode: "Chế độ tối",
+    lightMode: "Chế độ sáng",
+
+    // --- HERO SECTION ---
     heroTitle: "Nền tảng chia sẻ thiết kế sáng tạo",
     heroSubtitle:
       "Chia sẻ, đánh giá và khám phá các thiết kế độc đáo. Cộng đồng dành cho các nhà thiết kế sáng tạo.",
     getStarted: "Bắt đầu ngay",
     feature: "Tính năng",
+    featuredDesigns: "Thiết kế nổi bật",
+
+    // --- FEATURE SECTION ---
     featureTitle: "Tính năng nổi bật",
     feature1Title: "Upload Thiết kế",
     feature1Desc:
@@ -20,15 +34,19 @@ export const translations = {
     feature3Title: "Thư viện cá nhân",
     feature3Desc:
       "Lưu trữ và quản lý tất cả thiết kế yêu thích của bạn một cách khoa học.",
+
+    // --- TABS & NAVIGATION ---
     discover: "Khám phá",
     upload: "Upload",
     library: "Thư viện",
-    logout: "Đăng xuất",
-    notifications: "Thông báo",
-    markAllRead: "Đánh dấu đã đọc tất cả",
-    noNewNotifications: "Không có thông báo mới.",
-    allNotificationsRead: "Đã đánh dấu tất cả thông báo là đã đọc.",
+    adminDashboard: "Trang quản trị",
+
+    // --- DISCOVER ---
     discoverTitle: "Khám phá thiết kế mới",
+    searchPlaceholder: "Tìm kiếm thiết kế...",
+    noResults: "Không tìm thấy kết quả phù hợp.",
+
+    // --- UPLOAD & AI ---
     uploadTitle: "Upload thiết kế mới",
     uploadInstructions: "Kéo thả file thiết kế hoặc click để chọn",
     chooseFile: "Chọn file",
@@ -36,7 +54,6 @@ export const translations = {
     designTitle: "Tiêu đề thiết kế",
     designDescription: "Mô tả",
     uploadDesign: "Upload thiết kế",
-    libraryTitle: "Thư viện của bạn",
     aiAnalysis: "Phân tích AI",
     aiCreativity: "Độ sáng tạo:",
     aiCreativityDesc: "Thiết kế có nhiều yếu tố độc đáo",
@@ -49,10 +66,52 @@ export const translations = {
     aiResultDuplicate: "Thiết kế trùng lặp với sản phẩm khác",
     approve: "Phê duyệt",
     reject: "Từ chối",
-    close: "Đóng",
+    uploadSuccess: "Upload thiết kế thành công!",
+    duplicateDesign: "Thiết kế bị trùng lặp, không thể upload!",
+    designRejected: "Thiết kế đã bị từ chối!",
+
+    // --- LIBRARY ---
+    libraryTitle: "Thư viện của bạn",
+    all: "Tất cả",
+    myDesigns: "Thiết kế của tôi",
+    likedDesigns: "Đã thích",
+    savedDesigns: "Đã lưu",
+    noDesigns: "Chưa có thiết kế nào trong thư viện",
+    yourDesign: "Của bạn",
+    liked: "Đã thích",
+    saved: "Đã lưu",
+    by: "Tác giả",
+    visitSite: "Ghé thăm trang web",
+
+    // --- INTERACTION (LIKE, COMMENT, DELETE) ---
     comments: "Bình luận",
     commentPlaceholder: "Viết bình luận...",
     send: "Gửi",
+    noComments: "Chưa có bình luận nào.",
+    editComment: "Sửa",
+    deleteComment: "Xóa",
+    saveComment: "Lưu",
+    commentCannotBeEmpty: "Bình luận không được để trống!",
+    commentDeleted: "Bình luận đã được xóa.",
+    commentNotFound: "Không tìm thấy bình luận để xóa.",
+    commentEditTimeLimit:
+      "Bạn chỉ có thể sửa bình luận trong vòng 5 phút sau khi đăng.",
+    deleteDesignConfirmTitle: "Xác nhận xóa thiết kế",
+    deleteDesignConfirmMessage:
+      "Bạn có chắc chắn muốn xóa thiết kế này không? Hành động này không thể hoàn tác.",
+    deleteSuccess: "Thiết kế đã được xóa thành công!",
+    deleteError: "Không thể xóa thiết kế.",
+    deleteAllMyDesigns: "Xóa tất cả thiết kế của tôi",
+    deleteAllMyDesignsConfirmTitle: "Xác nhận xóa tất cả thiết kế",
+    deleteAllMyDesignsConfirmMessage:
+      "Bạn có chắc chắn muốn xóa TẤT CẢ thiết kế của mình không? Hành động này không thể hoàn tác.",
+    allDesignsDeletedSuccess: "Tất cả thiết kế của bạn đã được xóa thành công!",
+    noDesignsToDelete: "Bạn không có thiết kế nào để xóa.",
+    confirmDeleteCommentTitle: "Xác nhận xóa bình luận",
+    confirmDeleteCommentMessage:
+      "Bạn có chắc chắn muốn xóa bình luận này không?",
+
+    // --- AUTH (LOGIN, REGISTER, PROFILE) ---
     password: "Mật khẩu",
     email: "Email",
     noAccount: "Chưa có tài khoản?",
@@ -61,60 +120,27 @@ export const translations = {
     confirmPassword: "Xác nhận mật khẩu",
     haveAccount: "Đã có tài khoản?",
     loginNow: "Đăng nhập ngay",
-    welcome: "Xin chào",
-    searchPlaceholder: "Tìm kiếm thiết kế...",
-    yourDesign: "Của bạn",
-    liked: "Đã thích",
-    saved: "Đã lưu",
-    by: "Tác giả",
-    noDesigns: "Chưa có thiết kế nào trong thư viện",
-    uploadSuccess: "Upload thiết kế thành công!",
-    duplicateDesign: "Thiết kế bị trùng lặp, không thể upload!",
-    designRejected: "Thiết kế đã bị từ chối!",
+    forgotPassword: "Quên mật khẩu?",
+    rememberMe: "Ghi nhớ đăng nhập",
     fillAllFields: "Vui lòng điền đầy đủ thông tin!",
     passwordNotMatch: "Mật khẩu xác nhận không khớp!",
     emailExists: "Email đã tồn tại!",
     registerSuccess: "Đăng ký thành công!",
     loginFailed: "Email hoặc mật khẩu không đúng!",
-    privacyPolicy: "Chính sách bảo mật",
-    termsOfService: "Điều khoản dịch vụ",
-    contactUs: "Liên hệ",
-    aboutUs: "Về chúng tôi",
-    quickLinks: "Liên kết nhanh",
-    userGuides: "Hướng dẫn sử dụng",
-    guide1: "Đăng ký và Đăng nhập",
-    guide2: "Upload Thiết kế",
-    guide3: "Khám phá và Tương tác",
-    guide4: "Sử dụng AI phân tích",
-    noResults: "Không tìm thấy kết quả.",
-    noComments: "Chưa có bình luận nào.",
-    forgotPassword: "Quên mật khẩu?",
-    rememberMe: "Ghi nhớ đăng nhập",
+    loginRequired: "Bạn cần đăng nhập để thực hiện hành động này.",
+    loginToViewLibrary: "Vui lòng đăng nhập để xem thư viện của bạn.",
+    editProfile: "Chỉnh sửa Profile",
+    saveChanges: "Lưu thay đổi",
     selectAvatar: "Chọn Avatar",
+    profileUpdateSuccess: "Cập nhật profile thành công!",
+    profileUpdateError: "Tên không được để trống!",
     confirmLogoutTitle: "Xác nhận đăng xuất",
     confirmLogoutMessage: "Bạn có chắc chắn muốn đăng xuất không?",
     confirm: "Xác nhận",
     cancel: "Hủy",
-    profileUpdateSuccess: "Cập nhật profile thành công!",
-    profileUpdateError: "Tên không được để trống!",
-    resetPassword: "Đặt lại mật khẩu",
-    resetPasswordSuccess: "Đặt lại mật khẩu thành công!",
-    invalidEmail: "Email không tồn tại!",
-    invalidCode: "Mã xác nhận không đúng!",
-    passwordResetTitle: "Đặt lại mật khẩu",
-    passwordResetMessage: "Mật khẩu của bạn đã được đặt lại thành công.",
-    deleteDesignConfirmTitle: "Xác nhận xóa thiết kế",
-    deleteDesignConfirmMessage:
-      "Bạn có chắc chắn muốn xóa thiết kế này không? Hành động này không thể hoàn tác.",
-    deleteSuccess: "Thiết kế đã được xóa thành công!",
-    deleteError: "Không thể xóa thiết kế.",
-    editComment: "Sửa",
-    deleteComment: "Xóa",
-    saveComment: "Lưu",
-    commentEditTimeLimit:
-      "Bạn chỉ có thể sửa bình luận trong vòng 5 phút sau khi đăng.",
-    editProfile: "Chỉnh sửa Profile",
-    saveChanges: "Lưu thay đổi",
+    close: "Đóng",
+
+    // --- RESET PASSWORD (OTP) ---
     enterEmailForCode: "Vui lòng nhập email của bạn để nhận mã xác nhận.",
     sendVerificationCode: "Gửi mã xác nhận",
     backToLogin: "Quay lại Đăng nhập",
@@ -123,32 +149,28 @@ export const translations = {
     verificationCode: "Mã xác nhận",
     newPassword: "Mật khẩu mới",
     confirmNewPassword: "Xác nhận mật khẩu mới",
-    deleteAllMyDesigns: "Xóa tất cả thiết kế của tôi",
-    deleteAllMyDesignsConfirmTitle: "Xác nhận xóa tất cả thiết kế",
-    deleteAllMyDesignsConfirmMessage:
-      "Bạn có chắc chắn muốn xóa TẤT CẢ thiết kế của mình không? Hành động này không thể hoàn tác.",
-    previous: "Trước",
-    next: "Sau",
-    loginToViewLibrary: "Vui lòng đăng nhập để xem thư viện của bạn.",
-    commentCannotBeEmpty: "Bình luận không được để trống!",
-    commentDeleted: "Bình luận đã được xóa.",
-    commentNotFound: "Không tìm thấy bình luận để xóa.",
-    loginRequired: "Bạn cần đăng nhập để thực hiện hành động này.",
-    allDesignsDeletedSuccess: "Tất cả thiết kế của bạn đã được xóa thành công!",
-    noDesignsToDelete: "Bạn không có thiết kế nào để xóa.",
-    confirmDeleteCommentTitle: "Xác nhận xóa bình luận",
-    confirmDeleteCommentMessage:
-      "Bạn có chắc chắn muốn xóa bình luận này không?",
+    resetPassword: "Đặt lại mật khẩu",
+    resetPasswordSuccess: "Đặt lại mật khẩu thành công!",
+    invalidEmail: "Email không tồn tại!",
+    invalidCode: "Mã xác nhận không đúng!",
+    passwordResetTitle: "Đặt lại mật khẩu",
+    passwordResetMessage: "Mật khẩu của bạn đã được đặt lại thành công.",
     codeSentInfo:
       "Mã xác nhận đã được gửi đến email của bạn (mọi mã đều hợp lệ).",
     noEmailFoundForReset:
       "Không tìm thấy email để đặt lại mật khẩu. Vui lòng thử lại.",
-    all: "Tất cả",
-    myDesigns: "Thiết kế của tôi",
-    likedDesigns: "Đã thích",
-    savedDesigns: "Đã lưu",
-    darkMode: "Chế độ tối",
-    lightMode: "Chế độ sáng",
+    sendingEmail: "Đang gửi email...",
+    otpSent: "Mã OTP đã được gửi vào email!",
+
+    // --- NOTIFICATIONS ---
+    notifications: "Thông báo",
+    markAllRead: "Đánh dấu đã đọc tất cả",
+    noNewNotifications: "Không có thông báo mới.",
+    allNotificationsRead: "Đã đánh dấu tất cả thông báo là đã đọc.",
+
+    // --- PAGINATION & TIME ---
+    previous: "Trước",
+    next: "Sau",
     minutesAgo: "phút trước",
     hoursAgo: "giờ trước",
     daysAgo: "ngày trước",
@@ -156,10 +178,8 @@ export const translations = {
     monthsAgo: "tháng trước",
     yearsAgo: "năm trước",
     justNow: "Vừa xong",
-    featuredDesigns: "Thiết kế nổi bật",
 
-    // --- ADMIN & WARNING ---
-    adminDashboard: "Trang quản trị",
+    // --- ADMIN DASHBOARD ---
     manageUsers: "Quản lý Người dùng",
     manageDesigns: "Quản lý Thiết kế",
     role: "Vai trò",
@@ -179,12 +199,7 @@ export const translations = {
     permanentDeleteMsg:
       "Hành động này sẽ xóa dữ liệu ngay lập tức và không thể khôi phục.",
 
-    // --- OTP & MAIL ---
-    sendingEmail: "Đang gửi email...",
-    otpSent: "Mã OTP đã được gửi vào email!",
-
-    // --- APPEAL ---
-    visitSite: "Ghé thăm trang web",
+    // --- KHÁNG NGHỊ (APPEAL) ---
     appeal: "Kháng nghị",
     sendAppeal: "Gửi kháng nghị",
     appealPlaceholder: "Nhập lý do/minh chứng để admin xem xét lại...",
@@ -194,7 +209,12 @@ export const translations = {
     appealReceived: "Có kháng nghị",
 
     // --- FOOTER & CONTACT ---
+    quickLinks: "Liên kết nhanh",
     help: "Trợ giúp",
+    aboutUs: "Về chúng tôi",
+    userGuides: "Hướng dẫn sử dụng",
+    privacyPolicy: "Chính sách bảo mật",
+    contactUs: "Liên hệ hỗ trợ",
     followUs: "Theo dõi chúng tôi",
     contactName: "Tên của bạn",
     contactEmail: "Email của bạn",
@@ -204,17 +224,14 @@ export const translations = {
     footerSlogan: "Khơi nguồn sáng tạo, kết nối đam mê.",
     address: "Địa chỉ: UIT, Tp. Hồ Chí Minh",
 
-    // --- STATIC PAGES CONTENT ---
-    backHome: "Quay về Trang chủ",
-
-    // ABOUT US
+    // --- TRANG VỀ CHÚNG TÔI (ABOUT US) ---
     aboutHeroTitle: "Nơi Ý Tưởng Thăng Hoa & Kết Nối Đam Mê",
     aboutHeroSub:
       "UDes không chỉ là một nền tảng lưu trữ. Chúng tôi là ngôi nhà chung của hàng triệu nhà thiết kế, nơi sự sáng tạo được bảo vệ và tôn vinh.",
     storyTitle: "Câu Chuyện Của UDes",
     storyContent:
       "Xuất phát từ nỗi trăn trở của những người làm sáng tạo về vấn đề bản quyền và nơi lưu trữ thiết kế chuyên nghiệp, UDes ra đời vào năm 2025. Chúng tôi hiểu rằng mỗi thiết kế là một đứa con tinh thần, và nó xứng đáng được đặt ở một nơi trân trọng nhất. Từ một dự án đồ án nhỏ, UDes hướng mục tiêu vươn mình trở thành cộng đồng thiết kế năng động hàng đầu.",
-    targetLabel: "MỤC TIÊU NĂM 2026",
+    targetLabel: "MỤC TIÊU NĂM 2025",
     statUsers: "Người dùng",
     statDesigns: "Thiết kế",
     statCountries: "Quốc gia",
@@ -234,7 +251,7 @@ export const translations = {
     visionContent:
       "Trở thành kho tàng ý tưởng thiết kế lớn nhất và đáng tin cậy nhất khu vực.",
 
-    // Usage guide
+    // --- TRANG HƯỚNG DẪN SỬ DỤNG (GUIDE) ---
     guideTitle: "Hướng dẫn sử dụng",
     guideHeroTitle: "Làm Chủ UDes Trong 5 Phút",
     guideHeroSub:
@@ -261,7 +278,7 @@ export const translations = {
     step3Content:
       "Thả tim, lưu vào bộ sưu tập và bình luận để ủng hộ các tác giả khác.",
 
-    // Privacy policy
+    // --- TRANG CHÍNH SÁCH BẢO MẬT (POLICY) ---
     policyTitle: "Chính sách bảo mật",
     policyHeroTitle: "Cam Kết Bảo Mật & Quyền Riêng Tư",
     policyHeroSub:
@@ -288,6 +305,9 @@ export const translations = {
       "Bạn giữ toàn quyền sở hữu đối với các thiết kế bạn tải lên. UDes chỉ được quyền hiển thị chúng trên nền tảng.",
   },
 
+  // =================================================================
+  // TIẾNG ANH (EN) - ĐÃ CẬP NHẬT ĐẦY ĐỦ
+  // =================================================================
   en: {
     home: "Home",
     features: "Features",
@@ -299,12 +319,14 @@ export const translations = {
     backHome: "Back to Home",
     darkMode: "Dark Mode",
     lightMode: "Light Mode",
+
     heroTitle: "Creative Design Sharing Platform",
     heroSubtitle:
       "Share, evaluate and discover unique designs. Community for creative designers.",
     getStarted: "Get Started",
     feature: "Feature",
     featuredDesigns: "Featured Designs",
+
     featureTitle: "Featured",
     feature1Title: "Upload Design",
     feature1Desc: "Share your designs with the community easily and quickly.",
@@ -313,13 +335,16 @@ export const translations = {
       "Smart AI system evaluates and suggests improvements for your design.",
     feature3Title: "Personal Library",
     feature3Desc: "Store and manage all your favorite designs scientifically.",
+
     discover: "Discover",
     upload: "Upload",
     library: "Library",
     adminDashboard: "Admin Dashboard",
+
     discoverTitle: "Discover New Designs",
     searchPlaceholder: "Search designs...",
     noResults: "No results found.",
+
     uploadTitle: "Upload New Design",
     uploadInstructions: "Drag and drop or click to choose",
     chooseFile: "Choose File",
@@ -342,6 +367,7 @@ export const translations = {
     uploadSuccess: "Upload successful!",
     duplicateDesign: "Duplicate design detected!",
     designRejected: "Design rejected",
+
     libraryTitle: "Your Library",
     all: "All",
     myDesigns: "My Designs",
@@ -353,6 +379,7 @@ export const translations = {
     saved: "Saved",
     by: "By",
     visitSite: "Visit Site",
+
     comments: "Comments",
     commentPlaceholder: "Write a comment...",
     send: "Send",
@@ -380,6 +407,7 @@ export const translations = {
     confirmDeleteCommentTitle: "Confirm Delete Comment",
     confirmDeleteCommentMessage:
       "Are you sure you want to delete this comment?",
+
     password: "Password",
     email: "Email",
     noAccount: "No account?",
@@ -407,6 +435,7 @@ export const translations = {
     confirm: "Confirm",
     cancel: "Cancel",
     close: "Close",
+
     enterEmailForCode:
       "Please enter your email to receive a verification code.",
     sendVerificationCode: "Send Verification Code",
@@ -422,14 +451,17 @@ export const translations = {
     invalidCode: "Invalid verification code!",
     passwordResetTitle: "Password Reset",
     passwordResetMessage: "Your password has been successfully reset.",
-    codeSentInfo: "A verification code has been sent to your email.",
+    codeSentInfo:
+      "A verification code has been sent to your email (any code is valid).",
     noEmailFoundForReset: "No email found for reset. Please try again.",
     sendingEmail: "Sending email...",
     otpSent: "OTP code sent to email!",
+
     notifications: "Notifications",
     markAllRead: "Mark all as read",
     noNewNotifications: "No new notifications.",
     allNotificationsRead: "All notifications marked as read.",
+
     previous: "Previous",
     next: "Next",
     minutesAgo: "minutes ago",
@@ -439,6 +471,7 @@ export const translations = {
     monthsAgo: "months ago",
     yearsAgo: "years ago",
     justNow: "Just now",
+
     manageUsers: "Manage Users",
     manageDesigns: "Manage Designs",
     role: "Role",
@@ -456,6 +489,7 @@ export const translations = {
     permanentDeleteTitle: "Permanent Delete",
     permanentDeleteMsg:
       "This will delete data immediately and cannot be undone.",
+
     appeal: "Appeal",
     sendAppeal: "Send Appeal",
     appealPlaceholder: "Enter reason/proof...",
@@ -463,6 +497,7 @@ export const translations = {
     hasAppealed: "Appealed",
     viewAppeal: "View Appeal",
     appealReceived: "Appeal Received",
+
     quickLinks: "Quick Links",
     help: "Help & Support",
     aboutUs: "About Us",
@@ -477,13 +512,14 @@ export const translations = {
     contactSent: "Support request sent!",
     footerSlogan: "Spark creativity, connect passion.",
     address: "Address: UIT, Ho Chi Minh City",
+
     aboutHeroTitle: "Where Ideas Soar & Passions Connect",
     aboutHeroSub:
       "UDes is more than just storage. We are home to millions of designers, where creativity is protected and celebrated.",
     storyTitle: "The Story of UDes",
     storyContent:
       "Born from the struggle of creatives regarding copyright and professional portfolios, UDes was founded in 2025. We believe every design is a masterpiece deserving the utmost respect. From a small project, UDes aims to grow into a leading dynamic design community.",
-    targetLabel: "GOALS FOR 2026",
+    targetLabel: "GOALS FOR 2025",
     statUsers: "Users",
     statDesigns: "Designs",
     statCountries: "Countries",
@@ -500,6 +536,7 @@ export const translations = {
     visionTitle: "Our Vision",
     visionContent:
       "To become the largest and most trusted design inspiration repository in the region.",
+
     guideTitle: "User Guide",
     guideHeroTitle: "Master UDes in 5 Minutes",
     guideHeroSub: "Everything you need to know to start your creative journey.",
@@ -524,6 +561,7 @@ export const translations = {
     step3Title: "3. Interact",
     step3Content:
       "Like, save to collection, and comment to support other authors.",
+
     policyTitle: "Privacy Policy",
     policyHeroTitle: "Commitment to Security & Privacy",
     policyHeroSub:
@@ -549,6 +587,10 @@ export const translations = {
     contentRightsContent:
       "You retain full ownership of the designs you upload. UDes only has the right to display them.",
   },
+
+  // =================================================================
+  // TIẾNG NHẬT (JP) - ĐÃ CẬP NHẬT ĐẦY ĐỦ
+  // =================================================================
   jp: {
     home: "ホーム",
     features: "機能",
@@ -560,12 +602,14 @@ export const translations = {
     backHome: "ホームに戻る",
     darkMode: "ダークモード",
     lightMode: "ライトモード",
+
     heroTitle: "クリエイティブデザイン共有プラットフォーム",
     heroSubtitle:
       "ユニークなデザインを共有、評価、発見。クリエイティブなデザイナーのためのコミュニティ。",
     getStarted: "始める",
     feature: "特徴",
     featuredDesigns: "注目のデザイン",
+
     featureTitle: "特徴",
     feature1Title: "デザインアップロード",
     feature1Desc: "コミュニティと簡単かつ迅速にデザインを共有できます。",
@@ -574,13 +618,16 @@ export const translations = {
     feature3Title: "個人ライブラリ",
     feature3Desc:
       "すべてのお気に入りのデザインを科学的に保存および管理します。",
+
     discover: "発見",
     upload: "アップロード",
     library: "ライブラリ",
     adminDashboard: "管理ダッシュボード",
+
     discoverTitle: "新しいデザインを発見",
     searchPlaceholder: "デザインを検索...",
     noResults: "デザインが見つかりませんでした。",
+
     uploadTitle: "新しいデザインをアップロード",
     uploadInstructions:
       "デザインファイルをドラッグアンドドロップするかクリックして選択",
@@ -589,7 +636,6 @@ export const translations = {
     designTitle: "デザインタイトル",
     designDescription: "説明",
     uploadDesign: "デザインをアップロード",
-    libraryTitle: "あなたのライブラリ",
     aiAnalysis: "AI分析",
     aiCreativity: "創造性:",
     aiCreativityDesc: "デザインに多くの独自要素があります",
@@ -605,6 +651,7 @@ export const translations = {
     uploadSuccess: "デザインが正常にアップロードされました！",
     duplicateDesign: "重複するデザイン、アップロードできません！",
     designRejected: "デザインは拒否されました！",
+
     libraryTitle: "あなたのライブラリ",
     all: "すべて",
     myDesigns: "私のデザイン",
@@ -616,6 +663,7 @@ export const translations = {
     saved: "保存済み",
     by: "著者",
     visitSite: "サイトを訪問",
+
     comments: "コメント",
     commentPlaceholder: "コメントを書く...",
     send: "送信",
@@ -640,6 +688,7 @@ export const translations = {
     noDesignsToDelete: "削除するデザインがありません。",
     confirmDeleteCommentTitle: "コメントの削除を確認",
     confirmDeleteCommentMessage: "このコメントを削除してもよろしいですか？",
+
     password: "パスワード",
     email: "メール",
     noAccount: "アカウントをお持ちではありませんか？",
@@ -667,6 +716,7 @@ export const translations = {
     confirm: "確認",
     cancel: "キャンセル",
     close: "閉じる",
+
     enterEmailForCode:
       "確認コードを受け取るためにメールアドレスを入力してください。",
     sendVerificationCode: "確認コードを送信",
@@ -688,10 +738,12 @@ export const translations = {
       "リセットするメールが見つかりませんでした。もう一度お試しください。",
     sendingEmail: "メール送信中...",
     otpSent: "OTPコードが送信されました！",
+
     notifications: "通知",
     markAllRead: "すべて既読にする",
     noNewNotifications: "新しい通知はありません。",
     allNotificationsRead: "すべての通知を既読にしました。",
+
     previous: "前へ",
     next: "次へ",
     minutesAgo: "分前",
@@ -701,6 +753,7 @@ export const translations = {
     monthsAgo: "ヶ月前",
     yearsAgo: "年前",
     justNow: "たった今",
+
     manageUsers: "ユーザー管理",
     manageDesigns: "デザイン管理",
     role: "役割",
@@ -717,6 +770,7 @@ export const translations = {
     warnCancelled: "警告が解除されました。",
     permanentDeleteTitle: "永久削除",
     permanentDeleteMsg: "この操作は取り消せません。",
+
     appeal: "異議申し立て",
     sendAppeal: "異議を送信",
     appealPlaceholder: "理由・証拠を入力...",
@@ -724,6 +778,7 @@ export const translations = {
     hasAppealed: "異議申し立て済み",
     viewAppeal: "異議を表示",
     appealReceived: "異議あり",
+
     quickLinks: "クイックリンク",
     help: "ヘルプ",
     aboutUs: "私たちについて",
@@ -738,13 +793,14 @@ export const translations = {
     contactSent: "サポートリクエストが送信されました！",
     footerSlogan: "創造性を刺激し、情熱をつなぐ。",
     address: "住所: UIT, ホーチミン市",
+
     aboutHeroTitle: "創造性が飛躍し、情熱がつながる場所",
     aboutHeroSub:
       "UDesは単なるストレージプラットフォームではありません。何百万ものデザイナーのホームであり、創造性が保護され、称賛される場所です。",
     storyTitle: "UDesの物語",
     storyContent:
       "著作権とポートフォリオ管理の悩みから、2025年にUDesは誕生しました。私たちは、すべてのデザインが尊重されるべき傑作であると信じています。小さなプロジェクトから始まり、UDesは主要なデザインコミュニティになることを目指しています。",
-    targetLabel: "2026年の目標",
+    targetLabel: "2025年の目標",
     statUsers: "ユーザー",
     statDesigns: "デザイン",
     statCountries: "国",
@@ -760,6 +816,7 @@ export const translations = {
     visionTitle: "ビジョン",
     visionContent:
       "地域で最大かつ最も信頼されるデザインインスピレーションの宝庫になること。",
+
     guideTitle: "ユーザーガイド",
     guideHeroTitle: "5分でわかるUDesの使い方",
     guideHeroSub: "クリエイティブな旅を始めるために必要なすべて。",
@@ -784,6 +841,7 @@ export const translations = {
     step3Title: "3. インタラクション",
     step3Content:
       "「いいね」、コレクションへの保存、コメントで他の作者をサポートしましょう。",
+
     policyTitle: "プライバシーポリシー",
     policyHeroTitle: "セキュリティとプライバシーへの取り組み",
     policyHeroSub:
