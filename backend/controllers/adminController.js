@@ -4,14 +4,13 @@ const Notification = require("../models/Notification");
 const sendEmail = require("../utils/sendEmail");
 const cron = require("node-cron");
 
-// @desc    Send alert to user
+// @desc    Send user notification
 const warnUser = async (req, res) => {
   const { reason } = req.body;
   const user = await User.findById(req.params.id);
 
   if (!user) return res.status(404).json({ message: "User not found" });
 
-  // 1. Save user to DB
   const deleteDate = new Date();
   deleteDate.setDate(deleteDate.getDate() + 3);
 
@@ -19,61 +18,50 @@ const warnUser = async (req, res) => {
   user.warningReason = reason;
   user.warningDate = Date.now();
   user.scheduledDeleteDate = deleteDate;
-
-  // Reset appeal status
   user.appealContent = "";
+  user.appealImage = "";
   user.appealDate = undefined;
 
   await user.save();
 
-  // 2. Create web notification
+  // STORE AS CODE FORMAT: WARN_USER|Reason|DeletionDate
   await Notification.create({
     recipient: user._id,
     sender: "System Admin",
     type: "system",
-    message: `CẢNH BÁO TÀI KHOẢN: Vi phạm "${reason}". Bấm vào đây để kháng nghị.`,
+    message: `WARN_USER|${reason}|${deleteDate.toLocaleDateString("en-GB")}`,
   });
 
-  // 3. Send email
   const message = `
     <h1>CẢNH BÁO VI PHẠM</h1>
     <p>Chào ${user.name},</p>
-    <p>Tài khoản của bạn đã bị đánh dấu vi phạm với lý do:</p>
-    <blockquote style="background: #f9f9f9; padding: 10px; border-left: 5px solid red;">
-      ${reason}
-    </blockquote>
-    <p style="color: red; font-weight: bold;">
-      Tài khoản của bạn sẽ bị xóa vĩnh viễn vào ngày: ${deleteDate.toLocaleDateString(
-        "vi-VN"
-      )}
-    </p>
+    <p>Tài khoản của bạn đã bị đánh dấu vi phạm: <strong>${reason}</strong></p>
+    <p style="color: red; font-weight: bold;">Tài khoản sẽ bị xóa vào ngày: ${deleteDate.toLocaleDateString("vi-VN")}</p>
     <p>Vui lòng đăng nhập và gửi kháng nghị nếu đây là nhầm lẫn.</p>
   `;
 
   try {
     await sendEmail({
       email: user.email,
-      subject: "UDes - CẢNH BÁO XÓA TÀI KHOẢN",
+      subject: "UDes - CẢNH BÁO TÀI KHOẢN",
       message,
     });
     res.json({ message: "Đã cảnh báo thành công (Web + Email)." });
   } catch (error) {
-    console.error("Lỗi gửi email:", error.message);
     res.json({
-      message: "Đã cảnh báo trên Web thành công (Nhưng không gửi được Email).",
+      message: "Đã cảnh báo trên Web (Lỗi gửi Email).",
       emailError: true,
     });
   }
 };
 
-// @desc    Send alert for design
+// @desc    Send design warning
 const warnDesign = async (req, res) => {
   const { reason } = req.body;
   const design = await Design.findById(req.params.id).populate("authorId");
 
   if (!design) return res.status(404).json({ message: "Design not found" });
 
-  // 1. Save design to DB
   const deleteDate = new Date();
   deleteDate.setDate(deleteDate.getDate() + 3);
 
@@ -81,61 +69,44 @@ const warnDesign = async (req, res) => {
   design.warningReason = reason;
   design.warningDate = Date.now();
   design.scheduledDeleteDate = deleteDate;
-
-  // Reset old appeal
   design.appealContent = "";
+  design.appealImage = "";
   design.appealDate = undefined;
 
   await design.save();
 
-  // 2. Create web notification
   if (design.authorId) {
+    // STORE AS CODE FORMAT: WARN_DESIGN|TênDesign|LýDo|NgàyXóa
     await Notification.create({
       recipient: design.authorId._id,
       sender: "System Admin",
       type: "system",
       designId: design._id,
-      message: `CẢNH BÁO THIẾT KẾ: Bài viết "${design.title}" vi phạm "${reason}". Bấm vào đây để kháng nghị.`,
+      message: `WARN_DESIGN|${design.title}|${reason}|${deleteDate.toLocaleDateString("en-GB")}`,
     });
   }
 
-  // 3. Send email
   if (design.authorId && design.authorId.email) {
     const message = `
       <h1>CẢNH BÁO VI PHẠM THIẾT KẾ</h1>
-      <p>Thiết kế <strong>"${
-        design.title
-      }"</strong> của bạn bị báo cáo vi phạm:</p>
-      <blockquote style="background: #f9f9f9; padding: 10px; border-left: 5px solid red;">
-        ${reason}
-      </blockquote>
-      <p style="color: red; font-weight: bold;">
-        Thiết kế này sẽ bị xóa vào ngày: ${deleteDate.toLocaleDateString(
-          "vi-VN"
-        )}
-      </p>
-      <p>Vui lòng đăng nhập và gửi kháng nghị nếu có khiếu nại.</p>
+      <p>Thiết kế <strong>"${design.title}"</strong> vi phạm: <strong>${reason}</strong></p>
+      <p style="color: red;">Xóa vào ngày: ${deleteDate.toLocaleDateString("vi-VN")}</p>
     `;
     try {
       await sendEmail({
         email: design.authorId.email,
-        subject: "UDes - CẢNH BÁO XÓA THIẾT KẾ",
+        subject: "UDes - CẢNH BÁO THIẾT KẾ",
         message,
       });
-      return res.json({ message: "Đã cảnh báo thành công (Web + Email)." });
+      return res.json({ message: "Đã cảnh báo thành công." });
     } catch (e) {
-      console.error("Lỗi gửi email:", e.message);
-      return res.json({
-        message: "Đã cảnh báo trên Web thành công (Email không gửi được).",
-        emailError: true,
-      });
+      return res.json({ message: "Đã cảnh báo trên Web (Lỗi gửi Email)." });
     }
-  } else {
-    res.json({ message: "Đã cảnh báo trên Web (User này không có Email)." });
   }
+  res.json({ message: "Đã cảnh báo trên Web." });
 };
 
-// @desc    Cancel alert
+// @desc    Cancel warning
 const cancelWarning = async (req, res) => {
   const { type, id } = req.params;
 
@@ -146,19 +117,16 @@ const cancelWarning = async (req, res) => {
       user.warningReason = "";
       user.warningDate = undefined;
       user.scheduledDeleteDate = undefined;
-
-      // Reset appeal
       user.appealContent = "";
       user.appealImage = "";
       user.appealDate = undefined;
-
       await user.save();
 
       await Notification.create({
         recipient: user._id,
         sender: "System Admin",
         type: "system",
-        message: `TIN VUI: Kháng nghị của bạn đã được chấp nhận. Cảnh báo đã được gỡ bỏ.`,
+        message: `CANCEL_WARN_USER`,
       });
     }
   } else {
@@ -168,12 +136,9 @@ const cancelWarning = async (req, res) => {
       design.warningReason = "";
       design.warningDate = undefined;
       design.scheduledDeleteDate = undefined;
-
-      // Reset appeal
       design.appealContent = "";
       design.appealImage = "";
       design.appealDate = undefined;
-
       await design.save();
 
       if (design.authorId) {
@@ -182,7 +147,7 @@ const cancelWarning = async (req, res) => {
           sender: "System Admin",
           type: "system",
           designId: design._id,
-          message: `TIN VUI: Kháng nghị cho thiết kế "${design.title}" đã được chấp nhận.`,
+          message: `CANCEL_WARN_DESIGN|${design.title}`,
         });
       }
     }
@@ -190,34 +155,13 @@ const cancelWarning = async (req, res) => {
   res.json({ message: "Đã hủy cảnh báo." });
 };
 
-// --- CRON JOB ---
 cron.schedule("0 0 * * *", async () => {
-  console.log("----- CRON JOB: Checking for expired warnings -----");
   const now = new Date();
-
-  const expiredUsers = await User.find({
+  await User.deleteMany({ isWarned: true, scheduledDeleteDate: { $lte: now } });
+  await Design.deleteMany({
     isWarned: true,
     scheduledDeleteDate: { $lte: now },
   });
-
-  if (expiredUsers.length > 0) {
-    for (const u of expiredUsers) {
-      await u.deleteOne();
-      console.log(`Auto deleted user: ${u.email}`);
-    }
-  }
-
-  const expiredDesigns = await Design.find({
-    isWarned: true,
-    scheduledDeleteDate: { $lte: now },
-  });
-
-  if (expiredDesigns.length > 0) {
-    for (const d of expiredDesigns) {
-      await d.deleteOne();
-      console.log(`Auto deleted design: ${d.title}`);
-    }
-  }
 });
 
 module.exports = { warnUser, warnDesign, cancelWarning };

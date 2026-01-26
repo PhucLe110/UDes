@@ -27,6 +27,42 @@ const Header = ({
   const [unreadCount, setUnreadCount] = useState(0);
   const notifTimeoutRef = useRef(null);
 
+  // --- NOTIFICATION TRANSLATION FUNCTION ---
+  const getTranslatedMessage = (msg) => {
+    if (!msg) return "";
+
+    if (!msg.includes("|")) return msg;
+
+    const parts = msg.split("|");
+    const type = parts[0];
+
+    switch (type) {
+      case "LIKE":
+        return t("notif_like")
+          .replace("{user}", parts[1])
+          .replace("{design}", parts[2]);
+      case "COMMENT":
+        return t("notif_comment")
+          .replace("{user}", parts[1])
+          .replace("{design}", parts[2]);
+      case "WARN_USER":
+        return t("notif_warn_user")
+          .replace("{reason}", parts[1])
+          .replace("{date}", parts[2]);
+      case "WARN_DESIGN":
+        return t("notif_warn_design")
+          .replace("{design}", parts[1])
+          .replace("{reason}", parts[2])
+          .replace("{date}", parts[3]);
+      case "CANCEL_WARN_USER":
+        return t("notif_cancel_warn_user");
+      case "CANCEL_WARN_DESIGN":
+        return t("notif_cancel_warn_design").replace("{design}", parts[1]);
+      default:
+        return msg;
+    }
+  };
+
   useEffect(() => {
     if (user) {
       fetchNotifications();
@@ -70,14 +106,20 @@ const Header = ({
       try {
         api.put(`/notifications/${notif._id}/read`);
         setNotifications((prev) =>
-          prev.map((n) => (n._id === notif._id ? { ...n, isRead: true } : n))
+          prev.map((n) => (n._id === notif._id ? { ...n, isRead: true } : n)),
         );
         setUnreadCount((prev) => Math.max(0, prev - 1));
       } catch (e) {}
     }
 
-    if (notif.message.includes("CẢNH BÁO")) {
-      const isDesign = notif.message.includes("THIẾT KẾ") || notif.designId;
+    const isWarning =
+      notif.message.includes("CẢNH BÁO") || notif.message.startsWith("WARN_");
+
+    if (isWarning) {
+      const isDesign =
+        notif.message.includes("THIẾT KẾ") ||
+        notif.message.startsWith("WARN_DESIGN") ||
+        notif.designId;
       const type = isDesign ? "design" : "user";
       const targetId = notif.designId || user._id;
 
@@ -106,16 +148,13 @@ const Header = ({
             };
           }
         }
-        onOpenAppeal(
-          targetId,
-          type,
-          notif.message,
-          targetImage,
-          existingAppeal
-        );
+        // Use the getTranslatedMessage function to retrieve the standardized content for display in the modal
+        const displayMsg = getTranslatedMessage(notif.message);
+        onOpenAppeal(targetId, type, displayMsg, targetImage, existingAppeal);
         setShowNotifications(false);
       } catch (error) {
-        onOpenAppeal(targetId, type, notif.message, "", null);
+        const displayMsg = getTranslatedMessage(notif.message);
+        onOpenAppeal(targetId, type, displayMsg, "", null);
         setShowNotifications(false);
       }
     } else if (notif.designId) {
@@ -134,7 +173,6 @@ const Header = ({
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // --- PRE-LOGIN HEADER  ---
   if (!user) {
     return (
       <nav className="header-pre-login fixed w-full top-0 z-40">
@@ -178,7 +216,6 @@ const Header = ({
                   🇺🇸 English
                 </option>
               </select>
-
               <button
                 onClick={toggleDarkMode}
                 className="theme-toggle px-3 py-2 rounded-md text-sm text-white border border-white/20 hover:bg-white/10"
@@ -213,7 +250,6 @@ const Header = ({
     );
   }
 
-  // --- POST-LOGIN HEADER---
   return (
     <nav className="header-post-login fixed w-full top-0 z-40 border-b border-custom">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -232,11 +268,7 @@ const Header = ({
                   <button
                     key={tab}
                     onClick={() => setActiveTab(tab)}
-                    className={`tab px-3 py-2 rounded-md text-sm font-medium hover:text-purple-600 ${
-                      activeTab === tab
-                        ? "text-purple-600"
-                        : "text-custom-primary"
-                    }`}
+                    className={`tab px-3 py-2 rounded-md text-sm font-medium hover:text-purple-600 ${activeTab === tab ? "text-purple-600" : "text-custom-primary"}`}
                   >
                     {t(tab)}
                   </button>
@@ -321,28 +353,16 @@ const Header = ({
                         notifications.map((notif) => (
                           <div
                             key={notif._id}
-                            className={`p-3 rounded-lg cursor-pointer border transition-all duration-200 ${
-                              notif.isRead
-                                ? "bg-gray-50 dark:bg-[#1e1e1e] border-transparent dark:border-gray-800"
-                                : "bg-blue-50 dark:bg-slate-700 border-l-4 border-l-blue-500 border-y-transparent border-r-transparent"
-                            } hover:bg-gray-100 dark:hover:bg-gray-800`}
+                            className={`p-3 rounded-lg cursor-pointer border transition-all duration-200 ${notif.isRead ? "bg-gray-50 dark:bg-[#1e1e1e] border-transparent dark:border-gray-800" : "bg-blue-50 dark:bg-slate-700 border-l-4 border-l-blue-500 border-y-transparent border-r-transparent"} hover:bg-gray-100 dark:hover:bg-gray-800`}
                             onClick={() => handleNotificationClick(notif)}
                           >
                             <p
-                              className={`text-sm font-medium leading-snug mb-1.5 ${
-                                notif.isRead
-                                  ? "text-gray-600 dark:text-gray-300"
-                                  : "text-gray-900 dark:text-white font-bold"
-                              }`}
+                              className={`text-sm font-medium leading-snug mb-1.5 ${notif.isRead ? "text-gray-600 dark:text-gray-300" : "text-gray-900 dark:text-white font-bold"}`}
                             >
-                              {notif.message}
+                              {getTranslatedMessage(notif.message)}
                             </p>
                             <span
-                              className={`text-xs block ${
-                                notif.isRead
-                                  ? "text-gray-400 dark:text-gray-500"
-                                  : "text-blue-600 dark:text-blue-300"
-                              }`}
+                              className={`text-xs block ${notif.isRead ? "text-gray-400 dark:text-gray-500" : "text-blue-600 dark:text-blue-300"}`}
                             >
                               {formatTimeAgo(notif.createdAt, language)}
                             </span>
@@ -387,7 +407,7 @@ const Header = ({
           </div>
           <div className="md:hidden flex items-center">
             <button
-              className="hamburger-menu text-custom-primary text-2xl focus:outline-none"
+              className="hamburger-menu text-custom-primary text-2xl"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               <i className="fas fa-bars"></i>

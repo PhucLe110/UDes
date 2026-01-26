@@ -3,6 +3,7 @@ const User = require("../models/User");
 const Notification = require("../models/Notification");
 const Jimp = require("jimp");
 
+// --- AI SUPPORT FUNCTION ---
 const calculateImageHash = async (imageData) => {
   try {
     let imageBuffer;
@@ -11,7 +12,7 @@ const calculateImageHash = async (imageData) => {
     } else {
       imageBuffer = Buffer.from(
         imageData.replace(/^data:image\/\w+;base64,/, ""),
-        "base64"
+        "base64",
       );
     }
 
@@ -48,6 +49,7 @@ const compareHashes = (hash1, hash2) => {
   return (sameBits / hash1.length) * 100;
 };
 
+// --- PROCESSING FUNCTIONS ---
 const analyzeDesignAI = async (req, res) => {
   const { image } = req.body;
 
@@ -173,6 +175,7 @@ const uploadDesign = async (req, res) => {
   res.status(201).json(createdDesign);
 };
 
+// Update Design - Like
 const updateDesign = async (req, res) => {
   const { title, description, image, likes, comments, hashtags, url } =
     req.body;
@@ -195,7 +198,8 @@ const updateDesign = async (req, res) => {
             sender: req.user.name,
             type: "like",
             designId: design._id,
-            message: `${req.user.name} đã thích thiết kế: "${design.title}"`,
+            // STORE AS CODE FORMAT: LIKE|User|DesignTitle
+            message: `LIKE|${req.user.name}|${design.title}`,
           });
         }
         design.likes = likes;
@@ -225,6 +229,7 @@ const deleteDesign = async (req, res) => {
   }
 };
 
+// Add Comment
 const addComment = async (req, res) => {
   const { text } = req.body;
   const design = await Design.findById(req.params.id);
@@ -241,7 +246,8 @@ const addComment = async (req, res) => {
         sender: user.name,
         type: "comment",
         designId: design._id,
-        message: `${user.name} đã bình luận: "${design.title}"`,
+        // STORE AS CODE FORMAT: COMMENT|User|DesignTitle
+        message: `COMMENT|${user.name}|${design.title}`,
       });
     }
 
@@ -280,11 +286,9 @@ const deleteComment = async (req, res) => {
   res.json({ message: "Removed" });
 };
 
-// Send design appeal
 const submitDesignAppeal = async (req, res) => {
   const { content, image } = req.body;
   const design = await Design.findById(req.params.id);
-
   if (!design) return res.status(404).json({ message: "Design not found" });
   if (design.authorId.toString() !== req.user.id.toString())
     return res.status(401).json({ message: "Not authorized" });

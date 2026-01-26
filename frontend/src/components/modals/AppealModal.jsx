@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Modal from "../ui/Modal";
 import api from "../../utils/api";
 import { useLanguage } from "../../context/LanguageContext";
@@ -16,17 +16,15 @@ const AppealModal = ({
   const { t } = useLanguage();
   const { showToast } = useToast();
 
-  // Fill with previous appeal if exists; otherwise leave empty
   const [content, setContent] = useState("");
   const [selectedFile, setSelectedFile] = useState(null);
   const [preview, setPreview] = useState(null);
   const [isSending, setIsSending] = useState(false);
+  const fileInputRef = useRef(null);
 
-  // Cloudinary configuration
   const CLOUD_NAME = "dfug6xula";
   const UPLOAD_PRESET = "Udes_upload";
 
-  // Reset or load data on modal open
   useEffect(() => {
     if (isOpen) {
       if (existingAppeal && existingAppeal.content) {
@@ -41,7 +39,7 @@ const AppealModal = ({
   }, [isOpen, existingAppeal]);
 
   const handleFileChange = (e) => {
-    if (existingAppeal?.content) return; // Disable editing if already submitted
+    if (existingAppeal?.content) return;
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
       setSelectedFile(file);
@@ -56,18 +54,17 @@ const AppealModal = ({
     try {
       const res = await fetch(
         `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`,
-        { method: "POST", body: formData }
+        { method: "POST", body: formData },
       );
       const data = await res.json();
       return data.secure_url;
     } catch (error) {
-      console.error("Cloudinary error:", error);
       throw new Error("Lỗi upload minh chứng");
     }
   };
 
   const handleSend = async () => {
-    if (!content.trim()) return showToast("error", "Vui lòng nhập nội dung");
+    if (!content.trim()) return showToast("error", t("commentCannotBeEmpty"));
     setIsSending(true);
     try {
       let imageUrl = "";
@@ -80,24 +77,23 @@ const AppealModal = ({
       showToast("success", t("appealSent"));
       onClose();
     } catch (error) {
-      showToast("error", error.message || "Lỗi gửi");
+      showToast("error", error.message || "Error");
     } finally {
       setIsSending(false);
     }
   };
 
-  const isReadOnly = !!(existingAppeal && existingAppeal.content); // Read-only mode
+  const isReadOnly = !!(existingAppeal && existingAppeal.content);
 
   return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={isReadOnly ? "Đã gửi kháng nghị" : t("appeal")}
+      title={isReadOnly ? t("hasAppealed") : t("appeal")}
     >
-      <div className="space-y-4 max-h-[80vh] overflow-y-auto pr-1">
-        {/* Display image of the penalized entity (Design or User Avatar) */}
+      <div className="space-y-4 max-h-[80vh] overflow-y-auto pr-1 custom-scrollbar">
         {targetImage && (
-          <div className="flex justify-center mb-4 bg-gray-100 rounded p-2">
+          <div className="flex justify-center mb-4 bg-gray-100 dark:bg-gray-800 rounded p-2 border border-gray-200 dark:border-gray-700">
             <img
               src={targetImage}
               alt="Target"
@@ -106,24 +102,22 @@ const AppealModal = ({
           </div>
         )}
 
-        <div className="bg-red-50 border-l-4 border-red-500 p-4 text-sm text-red-700">
-          <strong>Lý do phạt:</strong> {warningReason}
+        <div className="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 p-4 text-sm text-red-700 dark:text-red-300">
+          <strong>{t("reasonLabel")} </strong> {warningReason}
         </div>
 
         {isReadOnly && (
-          <div className="bg-yellow-50 border-l-4 border-yellow-500 p-3 text-sm text-yellow-800 font-medium">
-            ⏳ Bạn đã gửi kháng nghị. Vui lòng chờ Admin phản hồi.
+          <div className="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-500 p-3 text-sm text-yellow-800 dark:text-yellow-300 font-medium">
+            ⏳ {t("appealedMsg")}
           </div>
         )}
 
         <div>
           <p className="text-sm text-custom-secondary mb-1">
-            Nội dung giải trình:
+            {t("explainLabel")}
           </p>
           <textarea
-            className={`w-full border p-2 rounded bg-custom-white text-custom-primary ${
-              isReadOnly ? "opacity-70 cursor-not-allowed" : ""
-            }`}
+            className={`w-full border p-2 rounded bg-custom-white text-custom-primary ${isReadOnly ? "opacity-70 cursor-not-allowed" : ""}`}
             rows="4"
             placeholder={t("appealPlaceholder")}
             value={content}
@@ -132,33 +126,45 @@ const AppealModal = ({
           ></textarea>
         </div>
 
-        {/* Evidence image/video section */}
         <div>
           <p className="text-sm text-custom-secondary mb-2">
-            Đính kèm ảnh hoặc video minh chứng:
+            {t("attachLabel")}
           </p>
+
           {!isReadOnly && (
-            <input
-              type="file"
-              accept="image/*, video/*"
-              onChange={handleFileChange}
-              className="block w-full text-sm text-gray-500..."
-            />
+            <div className="flex items-center gap-3">
+              <input
+                type="file"
+                accept="image/*,video/*"
+                onChange={handleFileChange}
+                ref={fileInputRef}
+                className="hidden"
+              />
+              <button
+                onClick={() => fileInputRef.current.click()}
+                className="px-4 py-2 rounded-full bg-purple-100 text-purple-700 font-semibold text-sm hover:bg-purple-200 transition-colors"
+              >
+                {t("chooseFile")}
+              </button>
+              <span className="text-sm text-custom-secondary italic">
+                {selectedFile ? selectedFile.name : t("noFileChosen")}
+              </span>
+            </div>
           )}
+
           {preview && (
-            <div className="mt-2 relative inline-block">
-              {/* Check file extension or file type to render the appropriate tag */}
+            <div className="mt-3 relative inline-block">
               {selectedFile && selectedFile.type.startsWith("video/") ? (
                 <video
                   src={preview}
                   controls
-                  className="h-32 rounded border border-gray-300"
+                  className="h-24 rounded border border-gray-300 dark:border-gray-600"
                 />
               ) : (
                 <img
                   src={preview}
                   alt="Proof"
-                  className="h-24 rounded border border-gray-300"
+                  className="h-24 rounded border border-gray-300 dark:border-gray-600"
                 />
               )}
 
@@ -167,6 +173,7 @@ const AppealModal = ({
                   onClick={() => {
                     setSelectedFile(null);
                     setPreview(null);
+                    if (fileInputRef.current) fileInputRef.current.value = "";
                   }}
                   className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs"
                 >
@@ -183,14 +190,14 @@ const AppealModal = ({
             disabled={isSending}
             className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 font-bold"
           >
-            {isSending ? "Đang gửi..." : t("sendAppeal")}
+            {isSending ? t("sending") : t("sendAppeal")}
           </button>
         ) : (
           <button
             onClick={onClose}
             className="w-full bg-gray-500 text-white py-2 rounded hover:bg-gray-600 font-bold"
           >
-            Đóng
+            {t("close")}
           </button>
         )}
       </div>

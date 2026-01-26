@@ -1,9 +1,9 @@
 export const translations = {
   // =================================================================
-  // TIẾNG VIỆT (VI)
+  // VIETNAMESE
   // =================================================================
   vi: {
-    // --- CHUNG & HEADER ---
+    // --- GENERAL ---
     home: "Trang chủ",
     features: "Tính năng",
     community: "Cộng đồng",
@@ -15,15 +15,30 @@ export const translations = {
     darkMode: "Chế độ tối",
     lightMode: "Chế độ sáng",
 
-    // --- HERO SECTION ---
+    // --- HEADER ---
+    notifications: "Thông báo",
+    markAllRead: "Đánh dấu đã đọc tất cả",
+    noNewNotifications: "Không có thông báo mới.",
+    allNotificationsRead: "Đã đánh dấu tất cả thông báo là đã đọc.",
+
+    // --- NOTIFICATION TEMPLATE ---
+    notif_like: "{user} đã thích thiết kế: '{design}'",
+    notif_comment: "{user} đã bình luận: '{design}'",
+    notif_warn_user:
+      "CẢNH BÁO TÀI KHOẢN: Vi phạm '{reason}'. Sẽ bị xóa vào {date}.",
+    notif_warn_design:
+      "CẢNH BÁO THIẾT KẾ: Bài '{design}' vi phạm '{reason}'. Sẽ bị xóa vào {date}.",
+    notif_cancel_warn_user: "TIN VUI: Cảnh báo tài khoản đã được gỡ bỏ.",
+    notif_cancel_warn_design:
+      "TIN VUI: Cảnh báo thiết kế '{design}' đã được gỡ bỏ.",
+
+    // --- MAIN PAGES ---
     heroTitle: "Nền tảng chia sẻ thiết kế sáng tạo",
     heroSubtitle:
       "Chia sẻ, đánh giá và khám phá các thiết kế độc đáo. Cộng đồng dành cho các nhà thiết kế sáng tạo.",
     getStarted: "Bắt đầu ngay",
     feature: "Tính năng",
     featuredDesigns: "Thiết kế nổi bật",
-
-    // --- FEATURE SECTION ---
     featureTitle: "Tính năng nổi bật",
     feature1Title: "Upload Thiết kế",
     feature1Desc:
@@ -34,23 +49,23 @@ export const translations = {
     feature3Title: "Thư viện cá nhân",
     feature3Desc:
       "Lưu trữ và quản lý tất cả thiết kế yêu thích của bạn một cách khoa học.",
-
-    // --- TABS & NAVIGATION ---
     discover: "Khám phá",
     upload: "Upload",
     library: "Thư viện",
     adminDashboard: "Trang quản trị",
 
-    // --- DISCOVER ---
     discoverTitle: "Khám phá thiết kế mới",
     searchPlaceholder: "Tìm kiếm thiết kế...",
     noResults: "Không tìm thấy kết quả phù hợp.",
 
-    // --- UPLOAD & AI ---
     uploadTitle: "Upload thiết kế mới",
     uploadInstructions: "Kéo thả file thiết kế hoặc click để chọn",
-    chooseFile: "Chọn file",
+
+    // --- FILE INPUT ---
+    chooseFile: "Chọn tệp",
     selectedFile: "File đã chọn",
+    noFileChosen: "Chưa có tệp nào được chọn",
+
     designTitle: "Tiêu đề thiết kế",
     designDescription: "Mô tả",
     uploadDesign: "Upload thiết kế",
@@ -66,11 +81,11 @@ export const translations = {
     aiResultDuplicate: "Thiết kế trùng lặp với sản phẩm khác",
     approve: "Phê duyệt",
     reject: "Từ chối",
+    close: "Đóng",
     uploadSuccess: "Upload thiết kế thành công!",
     duplicateDesign: "Thiết kế bị trùng lặp, không thể upload!",
     designRejected: "Thiết kế đã bị từ chối!",
 
-    // --- LIBRARY ---
     libraryTitle: "Thư viện của bạn",
     all: "Tất cả",
     myDesigns: "Thiết kế của tôi",
@@ -83,7 +98,6 @@ export const translations = {
     by: "Tác giả",
     visitSite: "Ghé thăm trang web",
 
-    // --- INTERACTION (LIKE, COMMENT, DELETE) ---
     comments: "Bình luận",
     commentPlaceholder: "Viết bình luận...",
     send: "Gửi",
@@ -111,7 +125,6 @@ export const translations = {
     confirmDeleteCommentMessage:
       "Bạn có chắc chắn muốn xóa bình luận này không?",
 
-    // --- AUTH (LOGIN, REGISTER, PROFILE) ---
     password: "Mật khẩu",
     email: "Email",
     noAccount: "Chưa có tài khoản?",
@@ -138,9 +151,7 @@ export const translations = {
     confirmLogoutMessage: "Bạn có chắc chắn muốn đăng xuất không?",
     confirm: "Xác nhận",
     cancel: "Hủy",
-    close: "Đóng",
 
-    // --- RESET PASSWORD (OTP) ---
     enterEmailForCode: "Vui lòng nhập email của bạn để nhận mã xác nhận.",
     sendVerificationCode: "Gửi mã xác nhận",
     backToLogin: "Quay lại Đăng nhập",
@@ -162,13 +173,6 @@ export const translations = {
     sendingEmail: "Đang gửi email...",
     otpSent: "Mã OTP đã được gửi vào email!",
 
-    // --- NOTIFICATIONS ---
-    notifications: "Thông báo",
-    markAllRead: "Đánh dấu đã đọc tất cả",
-    noNewNotifications: "Không có thông báo mới.",
-    allNotificationsRead: "Đã đánh dấu tất cả thông báo là đã đọc.",
-
-    // --- PAGINATION & TIME ---
     previous: "Trước",
     next: "Sau",
     minutesAgo: "phút trước",
@@ -179,7 +183,6 @@ export const translations = {
     yearsAgo: "năm trước",
     justNow: "Vừa xong",
 
-    // --- ADMIN DASHBOARD ---
     manageUsers: "Quản lý Người dùng",
     manageDesigns: "Quản lý Thiết kế",
     role: "Vai trò",
@@ -199,7 +202,7 @@ export const translations = {
     permanentDeleteMsg:
       "Hành động này sẽ xóa dữ liệu ngay lập tức và không thể khôi phục.",
 
-    // --- KHÁNG NGHỊ (APPEAL) ---
+    // --- APPEAL ---
     appeal: "Kháng nghị",
     sendAppeal: "Gửi kháng nghị",
     appealPlaceholder: "Nhập lý do/minh chứng để admin xem xét lại...",
@@ -207,8 +210,11 @@ export const translations = {
     hasAppealed: "Đã gửi kháng nghị",
     viewAppeal: "Xem kháng nghị",
     appealReceived: "Có kháng nghị",
+    reasonLabel: "Lý do phạt:",
+    explainLabel: "Nội dung giải trình:",
+    attachLabel: "Đính kèm ảnh hoặc video minh chứng:",
+    appealedMsg: "Bạn đã gửi kháng nghị. Vui lòng chờ Admin phản hồi.",
 
-    // --- FOOTER & CONTACT ---
     quickLinks: "Liên kết nhanh",
     help: "Trợ giúp",
     aboutUs: "Về chúng tôi",
@@ -224,7 +230,6 @@ export const translations = {
     footerSlogan: "Khơi nguồn sáng tạo, kết nối đam mê.",
     address: "Địa chỉ: UIT, Tp. Hồ Chí Minh",
 
-    // --- TRANG VỀ CHÚNG TÔI (ABOUT US) ---
     aboutHeroTitle: "Nơi Ý Tưởng Thăng Hoa & Kết Nối Đam Mê",
     aboutHeroSub:
       "UDes không chỉ là một nền tảng lưu trữ. Chúng tôi là ngôi nhà chung của hàng triệu nhà thiết kế, nơi sự sáng tạo được bảo vệ và tôn vinh.",
@@ -251,7 +256,6 @@ export const translations = {
     visionContent:
       "Trở thành kho tàng ý tưởng thiết kế lớn nhất và đáng tin cậy nhất khu vực.",
 
-    // --- TRANG HƯỚNG DẪN SỬ DỤNG (GUIDE) ---
     guideTitle: "Hướng dẫn sử dụng",
     guideHeroTitle: "Làm Chủ UDes Trong 5 Phút",
     guideHeroSub:
@@ -278,7 +282,6 @@ export const translations = {
     step3Content:
       "Thả tim, lưu vào bộ sưu tập và bình luận để ủng hộ các tác giả khác.",
 
-    // --- TRANG CHÍNH SÁCH BẢO MẬT (POLICY) ---
     policyTitle: "Chính sách bảo mật",
     policyHeroTitle: "Cam Kết Bảo Mật & Quyền Riêng Tư",
     policyHeroSub:
@@ -306,7 +309,7 @@ export const translations = {
   },
 
   // =================================================================
-  // TIẾNG ANH (EN)
+  // ENGLISH
   // =================================================================
   en: {
     home: "Home",
@@ -347,8 +350,12 @@ export const translations = {
 
     uploadTitle: "Upload New Design",
     uploadInstructions: "Drag and drop or click to choose",
+
+    // --- FILE INPUT ---
     chooseFile: "Choose File",
     selectedFile: "Selected file",
+    noFileChosen: "No file chosen",
+
     designTitle: "Design Title",
     designDescription: "Description",
     uploadDesign: "Upload Design",
@@ -364,9 +371,10 @@ export const translations = {
     aiResultDuplicate: "Design duplicates existing product",
     approve: "Approve",
     reject: "Reject",
+    close: "Close",
     uploadSuccess: "Upload successful!",
     duplicateDesign: "Duplicate design detected!",
-    designRejected: "Design rejected",
+    designRejected: "Design rejected!",
 
     libraryTitle: "Your Library",
     all: "All",
@@ -434,7 +442,6 @@ export const translations = {
     confirmLogoutMessage: "Are you sure you want to log out?",
     confirm: "Confirm",
     cancel: "Cancel",
-    close: "Close",
 
     enterEmailForCode:
       "Please enter your email to receive a verification code.",
@@ -462,9 +469,19 @@ export const translations = {
     noNewNotifications: "No new notifications.",
     allNotificationsRead: "All notifications marked as read.",
 
+    notif_like: "{user} liked design: '{design}'",
+    notif_comment: "{user} commented on: '{design}'",
+    notif_warn_user:
+      "ACCOUNT WARNING: Violation '{reason}'. Deletion on {date}.",
+    notif_warn_design:
+      "DESIGN WARNING: '{design}' violated '{reason}'. Deletion on {date}.",
+    notif_cancel_warn_user: "GOOD NEWS: Account warning has been removed.",
+    notif_cancel_warn_design:
+      "GOOD NEWS: Warning for '{design}' has been removed.",
+
     previous: "Previous",
     next: "Next",
-    minutesAgo: "minutes ago",
+    minutesAgo: "mins ago",
     hoursAgo: "hours ago",
     daysAgo: "days ago",
     weeksAgo: "weeks ago",
@@ -484,12 +501,12 @@ export const translations = {
     daysLeft: "days left",
     warnReasonPlaceholder: "Enter violation reason...",
     sendWarning: "Send Warning",
-    warnSent: "Warning sent & deletion scheduled.",
+    warnSent: "Warning sent.",
     warnCancelled: "Warning cancelled.",
     permanentDeleteTitle: "Permanent Delete",
-    permanentDeleteMsg:
-      "This will delete data immediately and cannot be undone.",
+    permanentDeleteMsg: "This action cannot be undone.",
 
+    // --- APPEAL ---
     appeal: "Appeal",
     sendAppeal: "Send Appeal",
     appealPlaceholder: "Enter reason/proof...",
@@ -497,6 +514,11 @@ export const translations = {
     hasAppealed: "Appealed",
     viewAppeal: "View Appeal",
     appealReceived: "Appeal Received",
+    reasonLabel: "Reason for penalty:",
+    explainLabel: "Explanation:",
+    attachLabel: "Attach proof image or video:",
+    appealedMsg:
+      "You have submitted an appeal. Please wait for Admin response.",
 
     quickLinks: "Quick Links",
     help: "Help & Support",
@@ -589,7 +611,7 @@ export const translations = {
   },
 
   // =================================================================
-  // TIẾNG NHẬT (JP)
+  // JAPANESE (JP)
   // =================================================================
   jp: {
     home: "ホーム",
@@ -631,32 +653,37 @@ export const translations = {
     uploadTitle: "新しいデザインをアップロード",
     uploadInstructions:
       "デザインファイルをドラッグアンドドロップするかクリックして選択",
+
+    // --- FILE INPUT ---
     chooseFile: "ファイルを選択",
     selectedFile: "選択されたファイル",
+    noFileChosen: "ファイルが選択されていません",
+
     designTitle: "デザインタイトル",
     designDescription: "説明",
-    uploadDesign: "デザインをアップロード",
+    uploadDesign: "アップロード",
     aiAnalysis: "AI分析",
     aiCreativity: "創造性:",
     aiCreativityDesc: "デザインに多くの独自要素があります",
     aiColors: "色:",
-    aiColorsDesc: "調和のとれた色の組み合わせ、トレンド",
+    aiColorsDesc: "調和のとれた色",
     aiSuggestions: "提案:",
-    aiSuggestionsDesc: "軽いモーション効果を追加できます",
+    aiSuggestionsDesc: "モーション効果",
     aiResult: "結果:",
-    aiResultSuccess: "デザインは共有基準を満たしています",
-    aiResultDuplicate: "デザインが既存製品と重複しています",
+    aiResultSuccess: "承認済み",
+    aiResultDuplicate: "重複検知",
     approve: "承認",
     reject: "却下",
-    uploadSuccess: "デザインが正常にアップロードされました！",
-    duplicateDesign: "重複するデザイン、アップロードできません！",
-    designRejected: "デザインは拒否されました！",
+    close: "閉じる",
+    uploadSuccess: "成功！",
+    duplicateDesign: "重複デザイン！",
+    designRejected: "却下されました",
 
     libraryTitle: "あなたのライブラリ",
     all: "すべて",
     myDesigns: "私のデザイン",
-    likedDesigns: "いいねしたデザイン",
-    savedDesigns: "保存したデザイン",
+    likedDesigns: "いいねした",
+    savedDesigns: "保存した",
     noDesigns: "ライブラリにデザインがありません",
     yourDesign: "あなたのデザイン",
     liked: "いいね済み",
@@ -672,22 +699,20 @@ export const translations = {
     deleteComment: "削除",
     saveComment: "保存",
     commentCannotBeEmpty: "コメントは空にできません！",
-    commentDeleted: "コメントが削除されました。",
-    commentNotFound: "コメントが見つかりませんでした。",
-    commentEditTimeLimit: "コメントは投稿後5分以内のみ編集できます。",
-    deleteDesignConfirmTitle: "デザインの削除を確認",
-    deleteDesignConfirmMessage:
-      "このデザインを削除してもよろしいですか？この操作は元に戻せません。",
-    deleteSuccess: "デザインが正常に削除されました！",
-    deleteError: "デザインを削除できませんでした。",
-    deleteAllMyDesigns: "すべてのデザインを削除",
-    deleteAllMyDesignsConfirmTitle: "すべてのデザインの削除を確認",
-    deleteAllMyDesignsConfirmMessage:
-      "本当にすべてのデザインを削除しますか？この操作は元に戻せません。",
-    allDesignsDeletedSuccess: "すべてのデザインが正常に削除されました！",
-    noDesignsToDelete: "削除するデザインがありません。",
-    confirmDeleteCommentTitle: "コメントの削除を確認",
-    confirmDeleteCommentMessage: "このコメントを削除してもよろしいですか？",
+    commentDeleted: "削除されました。",
+    commentNotFound: "見つかりません。",
+    commentEditTimeLimit: "5分以内のみ編集可能。",
+    deleteDesignConfirmTitle: "削除確認",
+    deleteDesignConfirmMessage: "本当に削除しますか？",
+    deleteSuccess: "削除成功！",
+    deleteError: "削除失敗",
+    deleteAllMyDesigns: "すべて削除",
+    deleteAllMyDesignsConfirmTitle: "すべて削除確認",
+    deleteAllMyDesignsConfirmMessage: "元に戻せません。",
+    allDesignsDeletedSuccess: "すべて削除されました！",
+    noDesignsToDelete: "削除するものがありません。",
+    confirmDeleteCommentTitle: "コメント削除確認",
+    confirmDeleteCommentMessage: "削除しますか？",
 
     password: "パスワード",
     email: "メール",
@@ -697,25 +722,24 @@ export const translations = {
     confirmPassword: "パスワード確認",
     haveAccount: "アカウントをお持ちですか？",
     loginNow: "今すぐログイン",
-    forgotPassword: "パスワードをお忘れですか？",
+    forgotPassword: "パスワード忘れ？",
     rememberMe: "私を覚えていてください",
     fillAllFields: "すべてのフィールドに入力してください！",
-    passwordNotMatch: "パスワードが一致しません！",
-    emailExists: "メールはすでに存在します！",
+    passwordNotMatch: "不一致！",
+    emailExists: "メール重複！",
     registerSuccess: "登録成功！",
-    loginFailed: "メールまたはパスワードが正しくありません！",
-    loginRequired: "この操作を実行するにはログインが必要です。",
-    loginToViewLibrary: "ライブラリを表示するにはログインしてください。",
-    editProfile: "プロフィールを編集",
-    saveChanges: "変更を保存",
-    selectAvatar: "アバターを選択",
-    profileUpdateSuccess: "プロフィールが正常に更新されました！",
-    profileUpdateError: "名前は空にできません！",
-    confirmLogoutTitle: "ログアウトを確認",
-    confirmLogoutMessage: "本当にログアウトしますか？",
+    loginFailed: "失敗！",
+    loginRequired: "ログインが必要です。",
+    loginToViewLibrary: "ログインしてください。",
+    editProfile: "編集",
+    saveChanges: "保存",
+    selectAvatar: "アバター選択",
+    profileUpdateSuccess: "更新成功！",
+    profileUpdateError: "エラー",
+    confirmLogoutTitle: "ログアウト",
+    confirmLogoutMessage: "ログアウトしますか？",
     confirm: "確認",
     cancel: "キャンセル",
-    close: "閉じる",
 
     enterEmailForCode:
       "確認コードを受け取るためにメールアドレスを入力してください。",
@@ -744,53 +768,68 @@ export const translations = {
     noNewNotifications: "新しい通知はありません。",
     allNotificationsRead: "すべての通知を既読にしました。",
 
-    previous: "前へ",
-    next: "次へ",
+    notif_like: "{user} がデザイン「{design}」を「いいね」しました",
+    notif_comment: "{user} が「{design}」にコメントしました",
+    notif_warn_user:
+      "アカウント警告: 違反「{reason}」。{date} に削除されます。",
+    notif_warn_design:
+      "デザイン警告: 「{design}」が「{reason}」で違反。{date} に削除されます。",
+    notif_cancel_warn_user: "朗報: アカウントの警告が解除されました。",
+    notif_cancel_warn_design:
+      "朗報: デザイン「{design}」の警告が解除されました。",
+
+    previous: "前",
+    next: "次",
     minutesAgo: "分前",
     hoursAgo: "時間前",
     daysAgo: "日前",
     weeksAgo: "週間前",
     monthsAgo: "ヶ月前",
     yearsAgo: "年前",
-    justNow: "たった今",
+    justNow: "今",
 
     manageUsers: "ユーザー管理",
     manageDesigns: "デザイン管理",
     role: "役割",
-    action: "アクション",
-    status: "ステータス",
+    action: "操作",
+    status: "状態",
     clean: "正常",
     warn: "警告",
     deleteImmediate: "即時削除",
     cancelWarn: "警告解除",
     daysLeft: "残り日数",
-    warnReasonPlaceholder: "違反理由を入力...",
-    sendWarning: "警告を送信",
-    warnSent: "警告を送信し、削除をスケジュールしました。",
-    warnCancelled: "警告が解除されました。",
+    warnReasonPlaceholder: "理由を入力...",
+    sendWarning: "警告送信",
+    warnSent: "送信完了。",
+    warnCancelled: "解除完了。",
     permanentDeleteTitle: "永久削除",
-    permanentDeleteMsg: "この操作は取り消せません。",
+    permanentDeleteMsg: "元に戻せません。",
 
+    // --- APPEAL ---
     appeal: "異議申し立て",
-    sendAppeal: "異議を送信",
+    sendAppeal: "送信",
     appealPlaceholder: "理由・証拠を入力...",
-    appealSent: "異議申し立てが送信されました！",
-    hasAppealed: "異議申し立て済み",
+    appealSent: "送信完了！",
+    hasAppealed: "送信済み",
     viewAppeal: "異議を表示",
     appealReceived: "異議あり",
+    reasonLabel: "処罰の理由:",
+    explainLabel: "説明内容:",
+    attachLabel: "証拠画像または動画を添付:",
+    appealedMsg: "異議申し立てを送信しました。管理者の返信をお待ちください。",
 
-    quickLinks: "クイックリンク",
+    quickLinks: "リンク",
     help: "ヘルプ",
     aboutUs: "私たちについて",
-    userGuides: "ユーザーガイド",
-    privacyPolicy: "プライバシーポリシー",
+    userGuides: "ガイド",
+    privacyPolicy: "ポリシー",
     contactUs: "お問い合わせ",
-    followUs: "フォローする",
+    followUs: "フォロー",
     contactName: "名前",
-    contactEmail: "メールアドレス",
-    contactMessage: "お問い合わせ内容",
+    contactEmail: "メール",
+    contactMessage: "内容...",
     sending: "送信中...",
-    contactSent: "サポートリクエストが送信されました！",
+    contactSent: "送信完了！",
     footerSlogan: "創造性を刺激し、情熱をつなぐ。",
     address: "住所: UIT, ホーチミン市",
 
@@ -834,13 +873,12 @@ export const translations = {
       "誤って報告された場合も安心してください！「異議申し立て」機能を使い、証拠を送れば、24時間以内に管理者が対応します。",
     step1Title: "1. 登録とログイン",
     step1Content:
-      "メールでアカウントを作成します。パスワード復旧のために実際のメールを使用することを忘れないでください。",
+      "メールでアカウントを作成します。実際のメールを使用してください。",
     step2Title: "2. アップロードとAIチェック",
-    step2Content:
-      "デザイン画像を選択します。AIが自動的にスキャンし、重複がないことを確認します。",
+    step2Content: "デザイン画像を選択します。AIが自動的にスキャンします。",
     step3Title: "3. インタラクション",
     step3Content:
-      "「いいね」、コレクションへの保存、コメントで他の作者をサポートしましょう。",
+      "「いいね」、コレクションへの保存、コメントでサポートしましょう。",
 
     policyTitle: "プライバシーポリシー",
     policyHeroTitle: "セキュリティとプライバシーへの取り組み",
@@ -850,21 +888,19 @@ export const translations = {
       "私たちはあなたのプライバシーを尊重します。情報の収集と使用方法は以下の通りです。",
     pol1Title: "1. 収集するデータ",
     pol1Content:
-      "表示名、メール（復旧用）、アバターなど必要最小限の情報のみ収集します。パスワードは一方向暗号化（Bcrypt）され、管理者でも見ることはできません。",
+      "表示名、メール（復旧用）、アバターなど必要最小限の情報のみ収集します。パスワードは暗号化されます。",
     pol2Title: "2. 知的財産権",
     pol2Content:
-      "アップロードしたデザインの唯一の所有者はあなたです。許可なくUDesが販売、印刷、または商用利用することはありません。私たちはこのプラットフォームで表示する権利のみを持ちます。",
+      "アップロードしたデザインの唯一の所有者はあなたです。UDesは表示する権利のみを持ちます。",
     pol3Title: "3. AI技術と画像データ",
     pol3Content:
-      "重複を防ぐため、AIが画像を分析し「指紋（ハッシュ）」を作成します。このコードから元の画像を復元することはできず、プライバシーは完全に守られます。",
+      "重複を防ぐため、AIが画像を分析し「指紋（ハッシュ）」を作成します。元の画像を復元することはできません。",
     pol4Title: "4. 第三者への共有",
     pol4Content:
-      "私たちはユーザーデータを第三者に販売しないことを約束します。データは、管轄当局からの法的要求がある場合のみ共有されます。",
+      "私たちはユーザーデータを第三者に販売しないことを約束します。データは法的要求がある場合のみ共有されます。",
     dataCollectionTitle: "データ収集",
-    dataCollectionContent:
-      "名前、メール、アバターのみ収集します。パスワードは安全に暗号化されます。",
+    dataCollectionContent: "最小限の情報を収集。",
     contentRightsTitle: "コンテンツの権利",
-    contentRightsContent:
-      "アップロードしたデザインの完全な所有権はあなたが保持します。UDesは表示する権利のみを持ちます。",
+    contentRightsContent: "所有権は保持されます。",
   },
 };
