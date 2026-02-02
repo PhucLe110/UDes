@@ -79,6 +79,9 @@ export const translations = {
     aiResult: "Kết quả:",
     aiResultSuccess: "Thiết kế đạt chuẩn để chia sẻ",
     aiResultDuplicate: "Thiết kế trùng lặp với sản phẩm khác",
+    aiSuggestionDuplicate:
+      "Thiết kế có thể trùng lặp, cân nhắc chỉnh sửa hoặc chọn ảnh khác.",
+
     approve: "Phê duyệt",
     reject: "Từ chối",
     close: "Đóng",
@@ -369,6 +372,9 @@ export const translations = {
     aiResult: "Result:",
     aiResultSuccess: "Design meets standards for sharing",
     aiResultDuplicate: "Design duplicates existing product",
+    aiSuggestionDuplicate:
+      "Design might be a duplicate. Consider editing or choosing another image.",
+
     approve: "Approve",
     reject: "Reject",
     close: "Close",
@@ -672,6 +678,9 @@ export const translations = {
     aiResult: "結果:",
     aiResultSuccess: "承認済み",
     aiResultDuplicate: "重複検知",
+    aiSuggestionDuplicate:
+      "デザインが重複している可能性があります。編集または別の画像を選択してください。",
+
     approve: "承認",
     reject: "却下",
     close: "閉じる",

@@ -312,7 +312,7 @@ const translations = {
     codeSentInfo:
       "A verification code has been sent to your email (any code is valid).",
     noEmailFoundForReset: "No email found for reset. Please try again.",
-    // New translations for library filters
+    //Translations for library filters
     all: "All",
     myDesigns: "My Designs",
     likedDesigns: "Liked Designs",
@@ -320,7 +320,7 @@ const translations = {
     darkMode: "Dark Mode",
     lightMode: "Light Mode",
 
-    // New time translations
+    // Time translations
     minutesAgo: "minutes ago",
     hoursAgo: "hours ago",
     daysAgo: "days ago",
@@ -476,7 +476,7 @@ const translations = {
       "確認コードがメールに送信されました（どのコードも有効です）。",
     noEmailFoundForReset:
       "リセットするメールが見つかりませんでした。もう一度お試しください。",
-    // New translations for library filters
+
     all: "すべて",
     myDesigns: "私のデザイン",
     likedDesigns: "いいねしたデザイン",
@@ -484,7 +484,6 @@ const translations = {
     darkMode: "ダークモード",
     lightMode: "ライトモード",
 
-    // New time translations
     minutesAgo: "分前",
     hoursAgo: "時間前",
     daysAgo: "日前",
